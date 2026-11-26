@@ -10,7 +10,7 @@ import { automation } from "@/content/crm";
 const RECIPE_COUNT = 13;
 
 /**
- * "When this happens → Bhoomi does that", with each connector drawing itself
+ * "When this happens → SVLots Sales does that", with each connector drawing itself
  * as the row passes the middle of the screen.
  */
 export function Automations() {
@@ -60,7 +60,7 @@ export function Automations() {
               <Reveal direction="right" amount={0.6}>
                 <div className="rounded-card border border-gold-300 bg-gold-100/60 p-5">
                   <p className="text-2xs font-semibold tracking-[0.18em] text-gold-700 uppercase">
-                    Bhoomi does
+                    SVLots Sales does
                   </p>
                   <p className="mt-1.5 text-lg text-ink-900">{flow.action}</p>
                 </div>

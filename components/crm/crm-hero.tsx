@@ -64,7 +64,7 @@ export function CrmHero() {
         <ScrollTilt className="mx-auto max-w-6xl">
           <ScreenFrame
             src={dashboard}
-            alt="The Bhoomi CRM insights screen: today's schedule, leads assigned to you, and work that needs attention"
+            alt="The SVLots Sales CRM insights screen: today's schedule, leads assigned to you, and work that needs attention"
             path="/insights"
             priority
             sizes="(min-width: 1280px) 72rem, 100vw"

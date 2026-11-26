@@ -18,8 +18,8 @@ import { initialLeadState } from "@/lib/validation/lead";
 import { cn } from "@/lib/utils";
 
 /**
- * `enquiry` fixes what the enquiry is about — the Bhoomi CRM page sends every
- * lead as "Bhoomi CRM" — in place of the "What is this about?" picker.
+ * `enquiry` fixes what the enquiry is about — the SVLots Sales CRM page sends every
+ * lead as "SVLots Sales CRM" — in place of the "What is this about?" picker.
  */
 export function ContactForm({
   enquiry,

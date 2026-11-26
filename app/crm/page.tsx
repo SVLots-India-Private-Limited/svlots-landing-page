@@ -35,7 +35,7 @@ export const metadata: Metadata = {
 };
 
 /**
- * The Bhoomi CRM story, in four acts: the chaos of scattered enquiries, one
+ * The SVLots Sales CRM story, in four acts: the chaos of scattered enquiries, one
  * buyer's journey through the product, the workspace around it, and how to
  * start. Copy lives in content/crm.ts.
  */

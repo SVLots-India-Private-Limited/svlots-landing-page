@@ -1,5 +1,5 @@
 /**
- * Bhoomi CRM page copy.
+ * SVLots Sales CRM page copy.
  *
  * Every capability named here exists in the product today (bhoomi-crm,
  * docs/feature-status.md). Keep it that way: no AI claims until the assistant
@@ -12,10 +12,10 @@ import { site } from "@/lib/site";
 export const crmSignupUrl = `${site.crm.url}/signup`;
 
 /** Enquiry type the "Talk to us" form sends, and how the lead is titled. */
-export const crmEnquiry = { slug: "bhoomi-crm", title: "Bhoomi CRM" } as const;
+export const crmEnquiry = { slug: "bhoomi-crm", title: "SVLots Sales CRM" } as const;
 
 export const crmHero = {
-  eyebrow: "Bhoomi CRM · from SV Lots",
+  eyebrow: "SVLots Sales CRM",
   title: "Never lose an enquiry again",
   accentWords: [3],
   intro:
@@ -35,7 +35,7 @@ export const chaos = {
   before:
     "A Facebook lead in one inbox. A WhatsApp enquiry on somebody's phone. A missed call nobody returned. The follow-up list in an Excel sheet.",
   after:
-    "Bhoomi puts every enquiry in one shared list — tagged with where it came from, with an owner and a next step.",
+    "SVLots Sales puts every enquiry in one shared list — tagged with where it came from, with an owner and a next step.",
   sources: [
     { label: "Facebook lead ad", icon: "ad" },
     { label: "Website enquiry", icon: "web" },
@@ -170,7 +170,7 @@ export const automation = {
   eyebrow: "Automations & insights",
   title: "The follow-up happens, even on a busy day",
   intro:
-    "Switch on ready-made recipes and Bhoomi creates the task, moves the stage or alerts the right person — the moment something happens.",
+    "Switch on ready-made recipes and SVLots Sales creates the task, moves the stage or alerts the right person — the moment something happens.",
   flows: [
     {
       when: "A website enquiry arrives",
@@ -200,7 +200,7 @@ export const automation = {
 export const developers = {
   eyebrow: "API & webhooks",
   title: "Connected to the rest of your business",
-  body: "Create an API key and send leads in from your website, a booking bot or a partner system. Register a webhook and Bhoomi tells your systems the moment a WhatsApp message arrives — signed, retried for a day, and logged.",
+  body: "Create an API key and send leads in from your website, a booking bot or a partner system. Register a webhook and SVLots Sales tells your systems the moment a WhatsApp message arrives — signed, retried for a day, and logged.",
   points: [
     "Scoped keys you can revoke one at a time",
     "Idempotent requests, so retries never duplicate a lead",
@@ -264,7 +264,7 @@ export const steps = {
 export const pricing = {
   eyebrow: "Pricing",
   title: "Free during early access",
-  body: "No card, no trial clock. Every feature on this page is included while Bhoomi is in early access.",
+  body: "No card, no trial clock. Every feature on this page is included while SVLots Sales is in early access.",
   footnote:
     "WhatsApp, SMS and calling use your own Meta, SMS and Exotel accounts, which charge at their own rates.",
   included: [
@@ -279,20 +279,20 @@ export const pricing = {
 
 export const faqs = [
   {
-    q: "Who is Bhoomi for?",
+    q: "Who is SVLots Sales for?",
     a: "Real-estate consultants, channel partners and brokerages in India who sell for developers — from a two-person office to a team spread across cities.",
   },
   {
     q: "Is it really free?",
-    a: "Yes. Bhoomi is free while it is in early access, and you do not need a card to sign up.",
+    a: "Yes. SVLots Sales is free while it is in early access, and you do not need a card to sign up.",
   },
   {
     q: "Do I need the WhatsApp Business API?",
-    a: "Only to send and receive WhatsApp messages from inside Bhoomi — you connect your own WhatsApp Business number through Meta. Everything else works without it.",
+    a: "Only to send and receive WhatsApp messages from inside SVLots Sales — you connect your own WhatsApp Business number through Meta. Everything else works without it.",
   },
   {
     q: "Does it work on my phone?",
-    a: "Bhoomi runs in the browser on a laptop, tablet or phone. There is nothing to install.",
+    a: "SVLots Sales runs in the browser on a laptop, tablet or phone. There is nothing to install.",
   },
   {
     q: "Who can see my leads?",
@@ -312,13 +312,13 @@ export const crmClosing = {
 export const talkToUs = {
   eyebrow: "Talk to us",
   title: "Prefer a walkthrough first?",
-  body: "Tell us how your team handles leads today. We'll call you back and show you Bhoomi with your own projects in mind.",
+  body: "Tell us how your team handles leads today. We'll call you back and show you SVLots Sales with your own projects in mind.",
   messagePlaceholder:
     "How many people are on your team, which projects do you sell, and where do your leads come from today?",
 };
 
 export const homeTeaser = {
   eyebrow: "New from SV Lots",
-  title: "Bhoomi CRM for real-estate consultants",
+  title: "SVLots Sales CRM for real-estate consultants",
   body: "The software we run our own sales on — leads, WhatsApp, site visits, inventory and bookings in one place. Free during early access.",
 };

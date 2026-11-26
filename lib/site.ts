@@ -46,7 +46,7 @@ export const site = {
    * points its privacy, terms and data-deletion URLs at this site.
    */
   crm: {
-    name: "Bhoomi CRM",
+    name: "SVLots Sales CRM",
     url: "https://crm.svlots.com",
   },
 
@@ -85,7 +85,7 @@ export const primaryNav: NavItem[] = [
         description: "Survey, valuation, infrastructure, supervision and more",
       },
       {
-        label: "Bhoomi CRM",
+        label: "SVLots Sales CRM",
         href: "/crm",
         description: "The CRM for real estate consultants, free during early access",
       },
@@ -123,7 +123,7 @@ export const footerNav = {
     { label: "Gallery", href: "/gallery" },
     { label: "Insights", href: "/insights" },
     { label: "Area Calculator", href: "/tools/area-calculator" },
-    { label: "Bhoomi CRM", href: "/crm" },
+    { label: "SVLots Sales CRM", href: "/crm" },
     { label: "Contact Us", href: "/contact" },
   ],
   legal: [

@@ -80,7 +80,7 @@ export function WebSiteJsonLd() {
   );
 }
 
-/** The Bhoomi CRM product page. Free while in early access, hence the zero offer. */
+/** The SVLots Sales CRM product page. Free while in early access, hence the zero offer. */
 export function SoftwareApplicationJsonLd({ description }: { description: string }) {
   return (
     <JsonLd
