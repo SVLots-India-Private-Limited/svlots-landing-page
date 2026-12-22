@@ -34,7 +34,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const plans = await getCrmPlans();
   const description = describe(plans?.trialDays ?? DEFAULT_TRIAL_DAYS);
   return {
-    title: `${site.crm.name} — CRM for real-estate consultants`,
+    title: `${site.crm.name} | CRM for real-estate consultants`,
     description,
     alternates: { canonical: "/crm" },
     openGraph: { description },

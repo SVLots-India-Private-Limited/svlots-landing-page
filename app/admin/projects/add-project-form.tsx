@@ -117,7 +117,7 @@ export function AddProjectForm() {
           id={`${ids}-link`}
           label="External link"
           error={errors.externalLink}
-          hint="Optional. A bare domain is fine — https:// is added automatically."
+          hint="Optional. A bare domain is fine. https:// is added automatically."
           className="sm:col-span-2"
         >
           <input

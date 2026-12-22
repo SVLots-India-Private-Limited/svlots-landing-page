@@ -94,8 +94,10 @@ function Stage() {
             style={{ opacity: afterOpacity, y: afterY }}
             className="col-start-1 row-start-1 font-display text-2xl leading-snug text-white md:text-4xl"
           >
-            {chaos.after.split("—")[0]}
-            <span className="text-gold-400">—{chaos.after.split("—")[1]}</span>
+            {chaos.after.slice(0, chaos.after.indexOf(", "))}
+            <span className="text-gold-400">
+              {chaos.after.slice(chaos.after.indexOf(", "))}
+            </span>
           </motion.p>
         </div>
       </div>

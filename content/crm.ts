@@ -28,7 +28,7 @@ export const crmHero = {
   title: "Never lose an enquiry again",
   accentWords: [3],
   intro:
-    "The CRM built for Indian real-estate consultants. Leads from every ad and portal, WhatsApp and calls, site visits, inventory and bookings — in one workspace your whole team shares.",
+    "The CRM built for Indian real-estate consultants. Leads from every ad and portal, WhatsApp and calls, site visits, inventory and bookings, in one workspace your whole team shares.",
   assurances: (trialDays: number) => [
     trialOffer(trialDays),
     "No card required",
@@ -48,7 +48,7 @@ export const chaos = {
   before:
     "A Facebook lead in one inbox. A WhatsApp enquiry on somebody's phone. A missed call nobody returned. The follow-up list in an Excel sheet.",
   after:
-    "SVLots Sales puts every enquiry in one shared list — tagged with where it came from, with an owner and a next step.",
+    "SVLots Sales puts every enquiry in one shared list, tagged with where it came from, with an owner and a next step.",
   sources: [
     { label: "Facebook lead ad", icon: "ad" },
     { label: "Website enquiry", icon: "web" },
@@ -131,7 +131,7 @@ export const chat = {
   eyebrow: "Channels",
   title: "Talk to buyers where they already are",
   intro:
-    "WhatsApp, SMS and phone calls run from inside the lead, so every conversation stays on the record — even when a salesperson moves on.",
+    "WhatsApp, SMS and phone calls run from inside the lead, so every conversation stays on the record, even when a salesperson moves on.",
   contact: "Ananya Reddy",
   messages: [
     {
@@ -141,7 +141,7 @@ export const chat = {
     },
     {
       from: "agent",
-      text: "Yes — Plot 4 and Plot 7, both east facing. Shall I book a site visit for Saturday?",
+      text: "Yes, Plot 4 and Plot 7, both east facing. Shall I book a site visit for Saturday?",
       time: "10:44",
     },
     { from: "buyer", text: "Saturday 11 am works 👍", time: "10:45" },
@@ -183,7 +183,7 @@ export const automation = {
   eyebrow: "Automations & insights",
   title: "The follow-up happens, even on a busy day",
   intro:
-    "Switch on ready-made recipes and SVLots Sales creates the task, moves the stage or alerts the right person — the moment something happens.",
+    "Switch on ready-made recipes and SVLots Sales creates the task, moves the stage or alerts the right person, the moment something happens.",
   flows: [
     {
       when: "A website enquiry arrives",
@@ -213,7 +213,7 @@ export const automation = {
 export const developers = {
   eyebrow: "API & webhooks",
   title: "Connected to the rest of your business",
-  body: "Create an API key and send leads in from your website, a booking bot or a partner system. Register a webhook and SVLots Sales tells your systems the moment a WhatsApp message arrives — signed, retried for a day, and logged.",
+  body: "Create an API key and send leads in from your website, a booking bot or a partner system. Register a webhook and SVLots Sales tells your systems the moment a WhatsApp message arrives: signed, retried for a day, and logged.",
   points: [
     "Scoped keys you can revoke one at a time",
     "Idempotent requests, so retries never duplicate a lead",
@@ -240,7 +240,7 @@ export const trust = {
     },
     {
       title: "Roles and data scope",
-      body: "Decide who sees their own leads, their team's or everything — and who can export, delete or change locked fields.",
+      body: "Decide who sees their own leads, their team's or everything, and who can export, delete or change locked fields.",
     },
     {
       title: "An audit trail",
@@ -265,7 +265,7 @@ export const steps = {
     },
     {
       title: "Verify your email",
-      body: "Click the link we send and your workspace is live — with a starter pipeline, inventory statuses and roles already set up.",
+      body: "Click the link we send and your workspace is live, with a starter pipeline, inventory statuses and roles already set up.",
     },
     {
       title: "Invite your team",
@@ -345,7 +345,7 @@ export const aiQualificationsLabel = (limit: number | null) =>
 export const crmFaqs = (trialDays: number) => [
   {
     q: "Who is SVLots Sales for?",
-    a: "Real-estate consultants, channel partners and brokerages in India who sell for developers — from a two-person office to a team spread across cities.",
+    a: "Real-estate consultants, channel partners and brokerages in India who sell for developers, from a two-person office to a team spread across cities.",
   },
   {
     q: "How does the free trial work?",
@@ -353,7 +353,7 @@ export const crmFaqs = (trialDays: number) => [
   },
   {
     q: "Do I need the WhatsApp Business API?",
-    a: "Only to send and receive WhatsApp messages from inside SVLots Sales — you connect your own WhatsApp Business number through Meta. Everything else works without it.",
+    a: "Only to send and receive WhatsApp messages from inside SVLots Sales. You connect your own WhatsApp Business number through Meta. Everything else works without it.",
   },
   {
     q: "Does it work on my phone?",
@@ -385,5 +385,5 @@ export const talkToUs = {
 export const homeTeaser = {
   eyebrow: "New from SV Lots",
   title: "SVLots Sales CRM for real-estate consultants",
-  body: "The software we run our own sales on — leads, WhatsApp, site visits, inventory and bookings in one place. Try it free, no card required.",
+  body: "The software we run our own sales on: leads, WhatsApp, site visits, inventory and bookings in one place. Try it free, no card required.",
 };

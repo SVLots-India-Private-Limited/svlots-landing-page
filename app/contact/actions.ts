@@ -80,7 +80,7 @@ export async function submitLead(
       honeypot: Boolean(lead.company),
       elapsed: lead.elapsed,
     });
-    return { status: "success", message: "Thank you — we will be in touch shortly." };
+    return { status: "success", message: "Thank you. We will be in touch shortly." };
   }
 
   const heading = serviceTitle(lead.service || undefined);
@@ -107,7 +107,7 @@ export async function submitLead(
   if (api.ok || emailed) {
     return {
       status: "success",
-      message: "Thank you — your enquiry has reached us and we will be in touch shortly.",
+      message: "Thank you. Your enquiry has reached us and we will be in touch shortly.",
     };
   }
 
@@ -119,7 +119,7 @@ export async function submitLead(
   return {
     status: "error",
     message:
-      "We could not submit your enquiry just now. Please call or WhatsApp us instead — we do not want to lose your message.",
+      "We could not submit your enquiry just now. Please call or WhatsApp us instead. We do not want to lose your message.",
     values,
   };
 }

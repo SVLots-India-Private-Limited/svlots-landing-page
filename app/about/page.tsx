@@ -2,8 +2,11 @@ import { Check, Quote } from "lucide-react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import skylineNight from "@/assets/images/hero/skyline-night.webp";
+import civilEngineer from "@/assets/images/people/civil-engineer.jpeg";
+import chiefExecutiveOfficer from "@/assets/images/people/chief-executive-officer.jpeg";
+import chiefGrowthAdvisor from "@/assets/images/people/chief-growth-advisor.jpeg";
 import chiefTechnologyOfficer from "@/assets/images/people/chief-product-officer.png";
-import managingDirector from "@/assets/images/people/managing-director.webp";
+
 import sustainability from "@/assets/images/sections/sustainability.webp";
 import { PageHero } from "@/components/layout/page-hero";
 import { Reveal } from "@/components/motion/reveal";
@@ -14,14 +17,16 @@ import { Container, Eyebrow, Section, SectionHeading } from "@/components/ui/sec
 import { leadership, mission, story, strengths, vision } from "@/content/about";
 
 const portraits = {
-  "managing-director": managingDirector,
+  "chief-executive-officer": chiefExecutiveOfficer,
   "chief-technology-officer": chiefTechnologyOfficer,
+  "chief-growth-advisor": chiefGrowthAdvisor,
+  "civil-engineer": civilEngineer,
 };
 
 export const metadata: Metadata = {
   title: "About Us",
   description:
-    "SV Lots is a Tumkur-based real estate platform led by three decades of civil engineering experience — maximising property value through documentation, location, access and sustainability.",
+    "SV Lots is a Tumkur-based real estate platform led by three decades of civil engineering experience, maximising property value through documentation, location, access and sustainability.",
   alternates: { canonical: "/about" },
 };
 
@@ -83,52 +88,47 @@ export default function AboutPage() {
             intro="Sixty years of combined engineering experience directing how these properties are assessed, documented and developed."
           />
 
-          <div className="mt-16 space-y-16 md:space-y-20">
+          <div className="mt-16 flex flex-wrap justify-center gap-8 lg:gap-10">
             {leadership.map((leader, index) => (
-              <Reveal key={leader.name}>
-                <article
-                  className={`grid gap-8 md:gap-12 ${
-                    leader.portrait
-                      ? "lg:grid-cols-[320px_1fr]"
-                      : "lg:grid-cols-[320px_1fr]"
-                  }`}
-                >
+              <Reveal
+                key={leader.name}
+                className="w-full md:w-[calc((100%-2rem)/2)] lg:w-[calc((100%-5rem)/3)]"
+              >
+                <article className="flex h-full flex-col overflow-hidden rounded-card border border-ink-200 bg-surface">
                   {/* Portrait, or a typographic plate when none exists */}
-                  <div className="relative">
-                    {leader.portrait ? (
-                      <div className="relative aspect-4/5 overflow-hidden rounded-card bg-ink-100">
-                        <Image
-                          src={portraits[leader.portrait]}
-                          alt={`${leader.name}, ${leader.role} of SV Lots`}
-                          placeholder="blur"
-                          sizes="(min-width: 1024px) 320px, 90vw"
-                          className="size-full object-cover object-top saturate-[0.72] contrast-[1.04]"
-                        />
-                        <span
-                          aria-hidden="true"
-                          className="absolute inset-0 bg-gradient-to-t from-gold-700/25 via-transparent to-transparent mix-blend-multiply"
-                        />
-                      </div>
-                    ) : (
-                      <div className="flex aspect-4/5 items-center justify-center rounded-card border border-ink-200 bg-ink-900">
-                        <span
-                          aria-hidden="true"
-                          className="font-display text-6xl text-gold-500/70"
-                        >
-                          {leader.name
-                            .split(" ")
-                            .map((part) => part[0])
-                            .join("")}
-                        </span>
-                      </div>
-                    )}
-                  </div>
+                  {leader.portrait ? (
+                    <div className="relative aspect-square overflow-hidden bg-ink-100">
+                      <Image
+                        src={portraits[leader.portrait]}
+                        alt={`${leader.name}, ${leader.role} of SV Lots`}
+                        placeholder="blur"
+                        sizes="(min-width: 1024px) 560px, (min-width: 768px) 50vw, 100vw"
+                        className="size-full object-cover object-top saturate-[0.72] contrast-[1.04]"
+                      />
+                      <span
+                        aria-hidden="true"
+                        className="absolute inset-0 bg-gradient-to-t from-gold-700/25 via-transparent to-transparent mix-blend-multiply"
+                      />
+                    </div>
+                  ) : (
+                    <div className="flex aspect-square items-center justify-center bg-ink-900">
+                      <span
+                        aria-hidden="true"
+                        className="font-display text-6xl text-gold-500/70"
+                      >
+                        {leader.name
+                          .split(" ")
+                          .map((part) => part[0])
+                          .join("")}
+                      </span>
+                    </div>
+                  )}
 
-                  <div>
+                  <div className="flex flex-1 flex-col p-6">
                     <p className="font-display text-xs tracking-[0.2em] text-ink-500">
                       {String(index + 1).padStart(2, "0")}
                     </p>
-                    <h3 className="mt-2 text-3xl">{leader.name}</h3>
+                    <h3 className="mt-2 text-2xl md:text-3xl">{leader.name}</h3>
                     <p className="mt-1.5 text-xs font-semibold tracking-[0.18em] text-gold-600 uppercase">
                       {leader.role}
                     </p>
@@ -141,11 +141,11 @@ export default function AboutPage() {
                         {paragraph}
                       </p>
                     ))}
-                    <ul className="mt-6 flex flex-wrap gap-2">
+                    <ul className="mt-auto flex flex-wrap gap-2 pt-6">
                       {leader.credentials.map((credential) => (
                         <li
                           key={credential}
-                          className="rounded-pill border border-ink-200 bg-surface px-3 py-1.5 text-xs text-ink-600"
+                          className="rounded-pill border border-ink-200 bg-surface-alt px-3 py-1.5 text-xs text-ink-600"
                         >
                           {credential}
                         </li>

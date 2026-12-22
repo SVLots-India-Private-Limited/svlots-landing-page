@@ -37,7 +37,7 @@ export const reasonMessage: Record<
   incomplete: "Enter all three lengths.",
   nonpositive: "Lengths must be greater than zero.",
   inequality:
-    "These lengths cannot form a triangle — the two shorter sides must add up to more than the longest.",
+    "These lengths cannot form a triangle. The two shorter sides must add up to more than the longest.",
 };
 
 /* ── Units ──────────────────────────────────────────────────────────────────
@@ -263,5 +263,5 @@ export const polygonReason: Record<
   incomplete: "Enter every length to see the area.",
   nonpositive: "Lengths must be greater than zero.",
   unclosable:
-    "These lengths cannot close into a shape. Check the diagonals — each one must be shorter than the two sides it spans, and longer than their difference.",
+    "These lengths cannot close into a shape. Check the diagonals. Each one must be shorter than the two sides it spans, and longer than their difference.",
 };

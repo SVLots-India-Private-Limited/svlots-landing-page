@@ -110,7 +110,7 @@ export function PipelineVisual() {
           </span>
         </div>
         <p className="mt-3 border-t border-ink-200 pt-3 text-xs leading-relaxed text-ink-500">
-          “Agreed on Plot 4 in principle” — Arjun Rao, 4:12 pm
+          “Agreed on Plot 4 in principle”, Arjun Rao, 4:12 pm
         </p>
       </motion.div>
     </div>

@@ -83,7 +83,7 @@ export const propertyModels: PropertyModel[] = [
     name: "Building (Structural) Model",
     tagline: "Built structures",
     description:
-      "Structural records for built property — drawings, specifications, approvals and supervision history in one place.",
+      "Structural records for built property: drawings, specifications, approvals and supervision history in one place.",
     captures: ["Drawings", "Specifications", "Approvals", "Supervision history"],
     status: "coming-soon",
   },
@@ -93,7 +93,7 @@ export const propertyModels: PropertyModel[] = [
 export const flyerSteps = [
   {
     title: "Fill in the form",
-    body: "A guided form captures every essential detail about the property — dimensions, extent, pricing, amenities and features.",
+    body: "A guided form captures every essential detail about the property: dimensions, extent, pricing, amenities and features.",
   },
   {
     title: "Upload your media",

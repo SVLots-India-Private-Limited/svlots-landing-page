@@ -19,7 +19,7 @@ import { Container, Section, SectionHeading } from "@/components/ui/section";
 export const metadata: Metadata = {
   title: "Gallery",
   description:
-    "Photography from SV Lots projects — Prestige Raintree Park in Whitefield, Sowparnika Euphoria, and survey work across Tumkur district.",
+    "Photography from SV Lots projects: Prestige Raintree Park in Whitefield, Sowparnika Euphoria, and survey work across Tumkur district.",
   alternates: { canonical: "/gallery" },
 };
 
@@ -27,7 +27,7 @@ const prestige: GalleryItem[] = [
   {
     src: towersLake,
     alt: "Residential towers reflected in a lily-covered lake at Prestige Raintree Park",
-    caption: "Prestige Raintree Park — towers over Varthur Lake",
+    caption: "Prestige Raintree Park: towers over Varthur Lake",
     wide: true,
   },
   {
@@ -72,17 +72,17 @@ const euphoria: GalleryItem[] = [
   {
     src: euphoriaHero,
     alt: "Sowparnika Euphoria apartment exterior",
-    caption: "Sowparnika Euphoria — Whitefield, Bengaluru",
+    caption: "Sowparnika Euphoria, Whitefield, Bengaluru",
   },
   {
     src: euphoriaOne,
     alt: "Sowparnika Euphoria elevation view",
-    caption: "Euphoria — elevation",
+    caption: "Euphoria: elevation",
   },
   {
     src: euphoriaTwo,
     alt: "Sowparnika Euphoria common area",
-    caption: "Euphoria — common areas",
+    caption: "Euphoria: common areas",
   },
 ];
 
@@ -116,7 +116,7 @@ export default function GalleryPage() {
           <SectionHeading
             eyebrow="Featured project"
             title="Prestige Raintree Park"
-            intro="Whitefield, Bengaluru — 1,520 homes across 18 towers, opposite Varthur Lake."
+            intro="Whitefield, Bengaluru: 1,520 homes across 18 towers, opposite Varthur Lake."
           />
           <div className="mt-12">
             <LightboxGallery items={prestige} />
@@ -129,7 +129,7 @@ export default function GalleryPage() {
           <SectionHeading
             eyebrow="Project"
             title="Sowparnika Euphoria"
-            intro="Whitefield, Bengaluru — connectivity to IT hubs, schools and shopping."
+            intro="Whitefield, Bengaluru: connectivity to IT hubs, schools and shopping."
           />
           <div className="mt-12">
             <LightboxGallery items={euphoria} />
@@ -142,7 +142,7 @@ export default function GalleryPage() {
           <SectionHeading
             eyebrow="Fieldwork"
             title="Survey and measurement"
-            intro="Georeferenced survey output across Tumkur district — the technical work behind every listing."
+            intro="Georeferenced survey output across Tumkur district: the technical work behind every listing."
           />
           <div className="mt-12">
             <LightboxGallery items={fieldwork} />
