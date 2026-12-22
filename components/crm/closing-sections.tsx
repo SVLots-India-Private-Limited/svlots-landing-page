@@ -19,17 +19,22 @@ import { TextMask } from "@/components/motion/text-mask";
 import { ButtonLink } from "@/components/ui/button";
 import { FeatureCard } from "@/components/ui/card";
 import { Container, Eyebrow, Section, SectionHeading } from "@/components/ui/section";
+import { PricingPeriod } from "@/components/crm/pricing-period";
 import {
   crmClosing,
   crmEnquiry,
+  crmFaqs,
   crmSignupUrl,
-  faqs,
   pricing,
   steps,
   talkToUs,
+  trialCta,
+  trialOffer,
   trust,
 } from "@/content/crm";
-import { site, telHref, whatsappHref } from "@/lib/site";
+import type { PlansResponse } from "@/lib/api/crm-plans";
+import { buildPricingView, type PeriodPrice, type PlanCard } from "@/lib/crm-pricing";
+import { site, telHref, whatsappHref, whatsappMessageHref } from "@/lib/site";
 
 /* ── Trust ────────────────────────────────────────────────────────────────── */
 
@@ -97,9 +102,25 @@ export function Steps() {
 
 /* ── Pricing ──────────────────────────────────────────────────────────────── */
 
-export function Pricing() {
+/**
+ * Plans and prices come live from the CRM (lib/api/crm-plans.ts). When they
+ * can't be fetched, `plans` is null and the section offers the trial and a way
+ * to ask about pricing, with no figures at all.
+ */
+export function Pricing({
+  plans,
+  trialDays,
+}: {
+  plans: PlansResponse | null;
+  trialDays: number;
+}) {
+  const view = plans ? buildPricingView(plans) : null;
+
   return (
-    <section className="relative grain isolate overflow-hidden bg-ink-950 py-24 md:py-32">
+    <section
+      id="pricing"
+      className="relative grain isolate overflow-hidden bg-ink-950 py-24 md:py-32"
+    >
       <div
         aria-hidden="true"
         className="absolute -top-32 left-1/2 -z-10 h-96 w-[60rem] -translate-x-1/2 rounded-full bg-gold-500/15 blur-3xl"
@@ -109,50 +130,213 @@ export function Pricing() {
           <Eyebrow onDark>{pricing.eyebrow}</Eyebrow>
         </Reveal>
         <TextMask
-          text={pricing.title}
+          text={view ? pricing.title : pricing.fallbackTitle(trialDays)}
           as="h2"
-          accentWords={[0]}
+          accentWords={view ? [0] : [2]}
           className="mx-auto mt-6 max-w-3xl text-6xl text-white"
         />
         <Reveal delay={0.2}>
           <p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-ink-300">
-            {pricing.body}
+            {view ? pricing.body(trialDays) : pricing.fallbackBody}
           </p>
         </Reveal>
 
-        <Stagger className="mx-auto mt-12 grid max-w-3xl gap-3 text-left sm:grid-cols-2 lg:grid-cols-3">
-          {pricing.included.map((item) => (
-            <StaggerItem key={item}>
-              <p className="flex items-center gap-3 rounded-lg border border-white/10 bg-white/[0.04] px-4 py-3 text-sm text-ink-100">
-                <Check aria-hidden="true" className="size-4 shrink-0 text-gold-400" />
-                {item}
+        {view ? (
+          <>
+            <PricingPeriod annualLabel={pricing.annualLabel(view.annualDiscount)}>
+              <Stagger className="mt-10 grid gap-5 text-left sm:grid-cols-2 lg:grid-cols-3">
+                {view.cards.map((card) => (
+                  <StaggerItem key={card.code} className="h-full">
+                    <PlanCardView card={card} />
+                  </StaggerItem>
+                ))}
+              </Stagger>
+            </PricingPeriod>
+
+            <Reveal delay={0.1} className="mt-12">
+              <ButtonLink href={crmSignupUrl} external size="lg">
+                {trialCta(trialDays)}
+              </ButtonLink>
+              <p className="mt-6 text-sm text-ink-300">
+                {pricing.helpLine}{" "}
+                <a
+                  href={whatsappMessageHref(pricing.pricingMessage)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-gold-300 underline underline-offset-4 transition-colors hover:text-gold-200"
+                >
+                  {pricing.talkLabel}
+                </a>{" "}
+                {pricing.callLabel}{" "}
+                <a
+                  href={telHref}
+                  className="text-gold-300 underline underline-offset-4 transition-colors hover:text-gold-200"
+                >
+                  {site.phone.display}
+                </a>
               </p>
-            </StaggerItem>
-          ))}
-        </Stagger>
-
-        <Reveal delay={0.2} className="mt-12">
-          <ButtonLink href={crmSignupUrl} external size="lg">
-            Start free
-          </ButtonLink>
-          <p className="mx-auto mt-6 max-w-lg text-xs leading-relaxed text-ink-400">
-            {pricing.footnote}
-          </p>
-        </Reveal>
+              <p className="mx-auto mt-6 max-w-lg text-xs leading-relaxed text-ink-400">
+                {pricing.gstNote(view.gstPercent)} {pricing.footnote}
+              </p>
+            </Reveal>
+          </>
+        ) : (
+          <Reveal delay={0.2} className="mt-10">
+            <div className="flex flex-wrap justify-center gap-4">
+              <ButtonLink href={crmSignupUrl} external size="lg">
+                {trialCta(trialDays)}
+              </ButtonLink>
+              <ButtonLink
+                href={whatsappMessageHref(pricing.pricingMessage)}
+                external
+                size="lg"
+                variant="onDark"
+              >
+                <MessageCircle aria-hidden="true" className="size-4" />
+                {pricing.talkLabel}
+              </ButtonLink>
+            </div>
+            <p className="mt-5 text-sm text-ink-300">
+              {pricing.callLabel}{" "}
+              <a
+                href={telHref}
+                className="text-gold-300 underline underline-offset-4 transition-colors hover:text-gold-200"
+              >
+                {site.phone.display}
+              </a>
+            </p>
+            <p className="mx-auto mt-6 max-w-lg text-xs leading-relaxed text-ink-400">
+              {pricing.footnote}
+            </p>
+          </Reveal>
+        )}
       </Container>
     </section>
   );
 }
 
+function PlanCardView({ card }: { card: PlanCard }) {
+  return (
+    <article className="flex h-full flex-col rounded-card border border-white/10 bg-white/[0.04] p-6 md:p-7">
+      <h3 className="text-2xl text-white">{card.name}</h3>
+      <p className="mt-2 text-sm leading-relaxed text-ink-300">{card.description}</p>
+
+      <div className="mt-6 min-h-24">
+        {card.isCustom ? (
+          <p className="font-display text-4xl text-white">{pricing.customPrice}</p>
+        ) : (
+          <>
+            <PriceLine
+              price={card.monthly}
+              unit="month"
+              className="group-data-[period=annual]/pricing:hidden"
+            />
+            <PriceLine
+              price={card.annual}
+              unit="year"
+              className="hidden group-data-[period=annual]/pricing:block"
+            />
+          </>
+        )}
+      </div>
+
+      {(card.users || card.extraSeat) && (
+        <ul className="mt-5 space-y-1.5 border-t border-white/10 pt-5 text-sm text-ink-200">
+          {card.users && (
+            <li className="flex items-center gap-2.5">
+              <Users aria-hidden="true" className="size-4 shrink-0 text-gold-400" />
+              {card.users}
+            </li>
+          )}
+          {card.extraSeat && <li className="pl-6.5 text-ink-400">{card.extraSeat}</li>}
+        </ul>
+      )}
+
+      <div className="mt-5 border-t border-white/10 pt-5">
+        <p className="text-sm font-medium text-white">{card.featuresIntro}</p>
+        {card.features.length > 0 && (
+          <ul className="mt-3 space-y-2 text-sm text-ink-200">
+            {card.features.map((feature) => (
+              <li key={feature} className="flex items-start gap-2.5">
+                <Check
+                  aria-hidden="true"
+                  className="mt-0.5 size-4 shrink-0 text-gold-400"
+                />
+                {feature}
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+
+      <div className="mt-auto pt-7">
+        {card.isCustom ? (
+          <>
+            <ButtonLink
+              href={whatsappMessageHref(pricing.enterpriseMessage)}
+              external
+              variant="onDark"
+              className="w-full"
+            >
+              <MessageCircle aria-hidden="true" className="size-4" />
+              {pricing.contactLabel}
+            </ButtonLink>
+            <p className="mt-3 text-center text-sm text-ink-400">
+              {pricing.callLabel}{" "}
+              <a
+                href={telHref}
+                className="text-gold-300 underline underline-offset-4 transition-colors hover:text-gold-200"
+              >
+                {site.phone.display}
+              </a>
+            </p>
+          </>
+        ) : (
+          <ButtonLink href={crmSignupUrl} external variant="onDark" className="w-full">
+            Start free trial
+          </ButtonLink>
+        )}
+      </div>
+    </article>
+  );
+}
+
+function PriceLine({
+  price,
+  unit,
+  className,
+}: {
+  price: PeriodPrice | null;
+  unit: "month" | "year";
+  className?: string;
+}) {
+  if (!price) return null;
+  return (
+    <div className={className}>
+      <p className="flex items-baseline gap-1.5">
+        <span className="font-display text-4xl text-white">{price.price}</span>
+        <span aria-hidden="true" className="text-sm text-ink-400">
+          / {unit}
+        </span>
+        <span className="sr-only">per {unit}</span>
+      </p>
+      <p className="mt-1 text-sm text-ink-400">+ {price.gst} GST</p>
+      {price.saving && (
+        <p className="mt-2 text-sm text-gold-300">{pricing.annualSaving(price.saving)}</p>
+      )}
+    </div>
+  );
+}
+
 /* ── FAQ ──────────────────────────────────────────────────────────────────── */
 
-export function Faq() {
+export function Faq({ trialDays }: { trialDays: number }) {
   return (
     <Section>
       <Container className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
         <SectionHeading eyebrow="Questions" title="Before you sign up" />
         <Stagger className="divide-y divide-ink-200 border-y border-ink-200">
-          {faqs.map((faq) => (
+          {crmFaqs(trialDays).map((faq) => (
             <StaggerItem key={faq.q}>
               <details className="group py-1">
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-5 text-lg text-ink-900 transition-colors hover:text-gold-700 [&::-webkit-details-marker]:hidden">
@@ -177,7 +361,7 @@ export function Faq() {
 
 /* ── Talk to us ───────────────────────────────────────────────────────────── */
 
-export function TalkToUs() {
+export function TalkToUs({ trialDays }: { trialDays: number }) {
   return (
     <Section tone="warm" id="talk-to-us">
       <Container className="grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
@@ -227,7 +411,7 @@ export function TalkToUs() {
             enquiry={{ ...crmEnquiry, messagePlaceholder: talkToUs.messagePlaceholder }}
             successActions={
               <ButtonLink href={crmSignupUrl} external variant="secondary">
-                Start free while you wait
+                Start your {trialOffer(trialDays)} while you wait
               </ButtonLink>
             }
           />
@@ -239,7 +423,7 @@ export function TalkToUs() {
 
 /* ── Closing ──────────────────────────────────────────────────────────────── */
 
-export function CrmClosing() {
+export function CrmClosing({ trialDays }: { trialDays: number }) {
   return (
     <section className="relative grain isolate overflow-hidden bg-ink-950 py-24 md:py-32">
       <Image
@@ -267,7 +451,7 @@ export function CrmClosing() {
         </Reveal>
         <Reveal delay={0.3} className="mt-10 flex flex-wrap justify-center gap-4">
           <ButtonLink href={crmSignupUrl} external size="lg">
-            Start free
+            {trialCta(trialDays)}
           </ButtonLink>
           <ButtonLink href="#talk-to-us" size="lg" variant="onDark">
             Talk to us

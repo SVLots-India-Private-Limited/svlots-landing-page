@@ -50,7 +50,7 @@ export function CaptureVisual() {
     <div className="relative">
       <ScreenFrame
         src={leadProfile}
-        alt="A lead's profile in Bhoomi CRM: budget, property type, preferred locality, source and stage"
+        alt="A lead's profile in SVLots Sales CRM: budget, property type, preferred locality, source and stage"
         path="/leads/ananya-reddy"
         tone="light"
       />
@@ -86,7 +86,7 @@ export function PipelineVisual() {
     <div className="relative">
       <ScreenFrame
         src={pipeline}
-        alt="The Bhoomi CRM leads board, with columns for New Enquiry, Contacted, Site Visit Scheduled and Negotiation"
+        alt="The SVLots Sales CRM leads board, with columns for New Enquiry, Contacted, Site Visit Scheduled and Negotiation"
         path="/leads/board"
         tone="light"
       />

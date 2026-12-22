@@ -2,7 +2,9 @@
 
 import { submitServiceRequest } from "@/lib/api/svlots";
 import { emailConfigured, sendLeadEmail } from "@/lib/email";
+import { buildEnquiry } from "@/content/build";
 import { crmEnquiry } from "@/content/crm";
+import { enquiryTopics } from "@/content/enquiry";
 import { services } from "@/content/services";
 import { type LeadState, MIN_FILL_MS, leadSchema } from "@/lib/validation/lead";
 
@@ -10,6 +12,10 @@ function serviceTitle(slug: string | undefined): string {
   if (!slug) return "General enquiry";
   // Not a Services card: the product page's "Talk to us" form.
   if (slug === crmEnquiry.slug) return crmEnquiry.title;
+  if (slug === buildEnquiry.slug) return buildEnquiry.title;
+  const topic = enquiryTopics.find((item) => item.slug === slug);
+  if (topic) return topic.title;
+  // Old links to the retired /services page still carry a service slug.
   return services.find((service) => service.slug === slug)?.title ?? "General enquiry";
 }
 

@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 };
 
 /** Fixed, not the build date: the date a policy changed is part of the policy. */
-const LAST_UPDATED = "29 October 2026";
+const LAST_UPDATED = "7 November 2026";
 
 /**
  * ⚠️  REVIEW REQUIRED — written to match what svlots.com and the CRM
@@ -347,6 +347,8 @@ export default function PrivacyPolicyPage() {
             </p>
 
             <h2 id="ai">5. Optional AI features</h2>
+
+            <h3>5.1 The built-in assistant and dictation</h3>
             <p>
               The Platform includes an optional AI assistant and voice dictation. A
               business decides whether to enable them and which team members may use them.
@@ -367,6 +369,86 @@ export default function PrivacyPolicyPage() {
               services, under terms that do not let them use this data to train their
               models. We do not store assistant conversations.
             </p>
+
+            <h3 id="ai-connectors">5.2 Connecting your own AI tool (AI connectors)</h3>
+            <p>
+              A business can let its team connect an AI tool of their own choosing, such
+              as Anthropic's Claude or OpenAI's ChatGPT, to the Platform. They can then
+              ask that tool questions about their workspace and build reports in it. This
+              is off unless the business turns it on.
+            </p>
+            <ul>
+              <li>
+                <strong>Who decides.</strong> Only the workspace owner, or a team member
+                the owner allows, can turn AI connectors on, after accepting the terms
+                that apply to them. Only team members the business permits (by default,
+                the owner and administrators) can connect a tool.
+              </li>
+              <li>
+                <strong>Each connection belongs to one person.</strong> A team member
+                signs in to the Platform and approves the tool. The tool then sees only
+                what that person can see in the Platform, with the same roles, permissions
+                and data access, and only while they remain an active user.
+              </li>
+              <li>
+                <strong>Read-only.</strong> A connected tool can look up and summarise
+                records. It cannot create, change or delete records, or send messages.
+              </li>
+              <li>
+                <strong>Phone numbers and email addresses are masked by default</strong>{" "}
+                in what the tool receives. The workspace owner can choose to turn masking
+                off.
+              </li>
+              <li>
+                <strong>Disconnecting.</strong> A team member can disconnect their own
+                tool at any time from their profile. The owner or an administrator can
+                disconnect anyone's tool. Turning AI connectors off ends every connection,
+                and changing a password ends that person's connections.
+              </li>
+            </ul>
+            <p>
+              <strong>Where the data goes.</strong> When a connected tool asks a question,
+              the records that answer it are sent to the provider of that tool:
+            </p>
+            <ul>
+              <li>
+                The business, or the team member who connects the tool, chooses that
+                provider and uses it under their own agreement with it.
+              </li>
+              <li>
+                The provider is not one of our service providers. Its own privacy policy
+                and terms govern what it does with the data: where it is processed, how
+                long it is kept, and whether it is used to train AI models.
+              </li>
+              <li>
+                Some consumer plans of AI tools let the provider use conversations to
+                improve its models unless the user switches this off. Businesses should
+                check their provider's settings before connecting.
+              </li>
+              <li>
+                As with all Customer Data, the business is the Data Fiduciary for this
+                disclosure, and we make it only on the business's instruction.
+              </li>
+            </ul>
+            <p>
+              <strong>What we keep.</strong>
+            </p>
+            <ul>
+              <li>
+                For each connection: which tool, which team member, when it was approved
+                and last used and, if disconnected, when and why.
+              </li>
+              <li>
+                Only one-way hashes of the tokens we issue to the tool. Access tokens last
+                one hour and refresh tokens 30 days.
+              </li>
+              <li>
+                A log of each request a connected tool makes: the tool used, the
+                parameters it sent (for example a search term or a date range), whether it
+                succeeded and how long it took. We do not log the records returned.
+              </li>
+            </ul>
+            <p>Workspace owners can see their team's connections and usage.</p>
 
             <h2 id="consent">6. Legal basis and consent</h2>
             <p>We process personal data:</p>
@@ -455,6 +537,11 @@ export default function PrivacyPolicyPage() {
               If a property is marketed together with a developer, we will tell you before
               passing your details to that developer.
             </p>
+            <p>
+              If a business turns on AI connectors (section 5.2), the AI provider its team
+              chooses receives the records its tools request. The business chooses that
+              provider, not us, and it is not one of our service providers.
+            </p>
 
             <h2 id="transfers">8. Where information is processed</h2>
             <p>
@@ -467,6 +554,10 @@ export default function PrivacyPolicyPage() {
                 Government of India has restricted.
               </li>
               <li>We rely on these providers' contractual commitments to protect it.</li>
+              <li>
+                An AI tool a business connects (section 5.2) may also process data outside
+                India, under that provider's own terms.
+              </li>
             </ul>
 
             <h2 id="cookies">9. Cookies and similar technologies</h2>
@@ -502,6 +593,11 @@ export default function PrivacyPolicyPage() {
                 After that, we receive no new data from that account.
               </li>
               <li>
+                <strong>AI connector records</strong>: connection records and the log of
+                requests are kept with the workspace's Customer Data. A token stops
+                working when it expires or its connection ends.
+              </li>
+              <li>
                 <strong>Audit and security logs</strong>: kept for up to 7 years, for
                 security, fraud prevention and legal compliance.
               </li>
@@ -533,6 +629,11 @@ export default function PrivacyPolicyPage() {
               <li>
                 Sign-in is protected by account lockout and rate limits, and sessions time
                 out after inactivity.
+              </li>
+              <li>
+                Tokens issued to connected AI tools are stored only as one-way hashes,
+                work only with the Platform's AI connector address, and change every time
+                they are refreshed. If an old token is reused, the connection ends.
               </li>
               <li>Important changes are written to a tamper-resistant audit log.</li>
               <li>

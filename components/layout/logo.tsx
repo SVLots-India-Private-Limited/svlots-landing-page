@@ -13,7 +13,7 @@ import { site } from "@/lib/site";
  */
 export function Logo({
   className,
-  showTagline = true,
+  showTagline = false,
 }: {
   className?: string;
   showTagline?: boolean;

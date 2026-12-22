@@ -54,7 +54,7 @@ export function InventoryShowcase() {
           <Parallax distance={6} className="w-[88%]">
             <ScreenFrame
               src={mapShot}
-              alt="A published layout map in Bhoomi CRM showing plots, the main road and a central park"
+              alt="A published layout map in SVLots Sales CRM showing plots, the main road and a central park"
               path="/maps"
               tone="light"
             />
@@ -63,7 +63,7 @@ export function InventoryShowcase() {
             <Parallax distance={-10}>
               <ScreenFrame
                 src={inventoryShot}
-                alt="The Bhoomi CRM unit list with live statuses: Available, On Hold, Booked and Sold"
+                alt="The SVLots Sales CRM unit list with live statuses: Available, On Hold, Booked and Sold"
                 path="/inventory"
                 tone="light"
                 className="shadow-gold"

@@ -39,10 +39,10 @@ export default async function Image() {
 
       <div style={{ display: "flex", flexDirection: "column" }}>
         <span style={{ color: "#ffffff", fontSize: 86, lineHeight: 1.05 }}>
-          Elevating the value
+          Know the land before
         </span>
         <span style={{ fontSize: 86, lineHeight: 1.05, color: "#bd9666" }}>
-          of your property
+          the money moves.
         </span>
       </div>
 
@@ -55,7 +55,7 @@ export default async function Image() {
           fontSize: 24,
         }}
       >
-        <span>Tumkur, Karnataka</span>
+        <span>Every document. Every combination. One answer.</span>
         <span>svlots.com</span>
       </div>
     </div>,

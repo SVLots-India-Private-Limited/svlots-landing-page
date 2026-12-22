@@ -112,7 +112,7 @@ function Stage() {
         >
           <div className="flex items-center justify-between border-b border-white/10 px-5 py-3">
             <span className="text-2xs font-semibold tracking-[0.18em] text-gold-300 uppercase">
-              Bhoomi · All leads
+              SVLots Sales · All leads
             </span>
             <span className="text-2xs text-ink-400">Today</span>
           </div>

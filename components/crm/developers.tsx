@@ -61,7 +61,7 @@ export function Developers() {
           <Parallax distance={5}>
             <ScreenFrame
               src={webhooks}
-              alt="Webhook endpoints in Bhoomi CRM, each subscribed to WhatsApp message events"
+              alt="Webhook endpoints in SVLots Sales CRM, each subscribed to WhatsApp message events"
               path="/integrations/developers/webhooks"
               tone="light"
             />
@@ -70,7 +70,7 @@ export function Developers() {
             <Parallax distance={-9}>
               <ScreenFrame
                 src={apiKeys}
-                alt="API keys in Bhoomi CRM, each with its own scopes and a revoke button"
+                alt="API keys in SVLots Sales CRM, each with its own scopes and a revoke button"
                 path="/integrations/developers"
                 tone="light"
                 className="shadow-gold"
@@ -83,7 +83,7 @@ export function Developers() {
         <Reveal className="lg:hidden">
           <ScreenFrame
             src={apiKeys}
-            alt="API keys in Bhoomi CRM, each with its own scopes and a revoke button"
+            alt="API keys in SVLots Sales CRM, each with its own scopes and a revoke button"
             path="/integrations/developers"
             tone="light"
           />

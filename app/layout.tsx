@@ -40,11 +40,12 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
   keywords: [
     "SV Lots",
-    "open plots Tumkur",
-    "land surveying Tumkur",
-    "property valuation Karnataka",
-    "layout development Tumkur",
-    "real estate Tumkur",
+    "land due diligence",
+    "land readiness report",
+    "verified property record",
+    "boundary survey",
+    "collateral verification",
+    "land acquisition checks",
   ],
   authors: [{ name: site.legalName }],
   openGraph: {

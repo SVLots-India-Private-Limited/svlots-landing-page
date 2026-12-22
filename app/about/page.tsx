@@ -2,6 +2,7 @@ import { Check, Quote } from "lucide-react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import skylineNight from "@/assets/images/hero/skyline-night.webp";
+import chiefProductOfficer from "@/assets/images/people/chief-product-officer.jpeg";
 import managingDirector from "@/assets/images/people/managing-director.webp";
 import sustainability from "@/assets/images/sections/sustainability.webp";
 import { PageHero } from "@/components/layout/page-hero";
@@ -11,6 +12,11 @@ import { ButtonLink } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Container, Eyebrow, Section, SectionHeading } from "@/components/ui/section";
 import { leadership, mission, story, strengths, vision } from "@/content/about";
+
+const portraits = {
+  "managing-director": managingDirector,
+  "chief-product-officer": chiefProductOfficer,
+};
 
 export const metadata: Metadata = {
   title: "About Us",
@@ -82,17 +88,17 @@ export default function AboutPage() {
               <Reveal key={leader.name}>
                 <article
                   className={`grid gap-8 md:gap-12 ${
-                    leader.hasPortrait
+                    leader.portrait
                       ? "lg:grid-cols-[320px_1fr]"
                       : "lg:grid-cols-[320px_1fr]"
                   }`}
                 >
                   {/* Portrait, or a typographic plate when none exists */}
                   <div className="relative">
-                    {leader.hasPortrait ? (
+                    {leader.portrait ? (
                       <div className="relative aspect-4/5 overflow-hidden rounded-card bg-ink-100">
                         <Image
-                          src={managingDirector}
+                          src={portraits[leader.portrait]}
                           alt={`${leader.name}, ${leader.role} of SV Lots`}
                           placeholder="blur"
                           sizes="(min-width: 1024px) 320px, 90vw"
@@ -202,15 +208,16 @@ export default function AboutPage() {
           <div>
             <h2 className="text-3xl text-balance-tight">Talk to the team directly</h2>
             <p className="mt-3 text-ink-600">
-              Tell us what you are looking for and we will point you at the right land.
+              Tell us about your property and we will show you how SVLots runs it end to
+              end.
             </p>
           </div>
           <div className="flex flex-wrap gap-4">
             <ButtonLink href="/contact" size="lg">
               Contact us
             </ButtonLink>
-            <ButtonLink href="/services" size="lg" variant="secondary">
-              Our services
+            <ButtonLink href="/end-to-end" size="lg" variant="secondary">
+              See the platform
             </ButtonLink>
           </div>
         </Container>

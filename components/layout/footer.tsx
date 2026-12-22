@@ -19,14 +19,12 @@ export function Footer() {
           />
           <p className="mt-6 font-display text-xl text-white">{site.legalName}</p>
           <p className="mt-3 max-w-sm text-sm leading-relaxed text-ink-400">
-            A dedicated real estate platform committed to serving the value of property in
-            a way that benefits both buyers and sellers — helping clients maximise returns
-            through comprehensive property solutions.
+            {site.description}
           </p>
         </div>
 
+        <FooterColumn title="Product" links={footerNav.product} />
         <FooterColumn title="Company" links={footerNav.company} />
-        <FooterColumn title="Explore" links={footerNav.explore} />
 
         {/* Contact */}
         <div>
