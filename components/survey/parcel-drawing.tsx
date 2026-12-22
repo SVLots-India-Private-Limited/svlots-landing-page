@@ -1,5 +1,6 @@
 "use client";
 
+import { HaloText } from "@/components/survey/halo-text";
 import { motion, useReducedMotion } from "motion/react";
 import { useId } from "react";
 import { exampleParcel } from "@/content/home";
@@ -44,7 +45,7 @@ export type ParcelLayers = {
 const EASE = [0.22, 1, 0.36, 1] as const;
 const SIDES = measuredSides();
 /** Lettering that crosses linework knocks the lines out behind it. */
-const KNOCKOUT = "stroke-ink-950 [paint-order:stroke]";
+const KNOCKOUT = "stroke-ink-950";
 
 export function ParcelDrawing({
   layers,
@@ -225,26 +226,30 @@ export function ParcelDrawing({
         {/* ── What is on record but not on the ground ───────────────────── */}
         <motion.g initial={false} {...fade(layers.mismatch, 0.6)}>
           <polygon points={toPoints(MISMATCH)} fill={url("hatch-cut")} />
-          <text
+          <HaloText
             x="742"
             y="372"
             fontSize="40"
             textAnchor="end"
-            strokeWidth="8"
-            className={cn("type-measure fill-cut-300", KNOCKOUT)}
+            halo={KNOCKOUT}
+            haloWidth={8}
+            className="type-measure"
+            fillClassName="fill-cut-300"
           >
             {(exampleParcel.recordAcres - exampleParcel.measuredAcres).toFixed(2)} ac
-          </text>
-          <text
+          </HaloText>
+          <HaloText
             x="742"
             y="402"
             fontSize="22"
             textAnchor="end"
-            strokeWidth="8"
-            className={cn("fill-white font-medium", KNOCKOUT)}
+            halo={KNOCKOUT}
+            haloWidth={8}
+            className="font-medium"
+            fillClassName="fill-white"
           >
             unaccounted for
-          </text>
+          </HaloText>
         </motion.g>
 
         {/* ── Usable area ───────────────────────────────────────────────── */}
@@ -293,37 +298,42 @@ export function ParcelDrawing({
           />
         ))}
         {SIDES.map((side, index) => (
-          <motion.text
+          <motion.g
             key={`${side.at[0]}-${side.at[1]}`}
-            x={side.at[0]}
-            y={side.at[1]}
-            fontSize="21"
-            textAnchor="middle"
-            dominantBaseline="middle"
-            strokeWidth="9"
-            strokeLinejoin="round"
-            transform={`rotate(${side.angle} ${side.at[0]} ${side.at[1]})`}
-            className={cn("type-measure fill-white", KNOCKOUT)}
             initial={false}
             {...fade(layers.dimensions, 0.4, 0.2 + index * 0.2)}
           >
-            {side.metres.toFixed(1)} m
-          </motion.text>
+            <HaloText
+              x={side.at[0]}
+              y={side.at[1]}
+              fontSize="21"
+              textAnchor="middle"
+              dominantBaseline="middle"
+              transform={`rotate(${side.angle} ${side.at[0]} ${side.at[1]})`}
+              halo={KNOCKOUT}
+              haloWidth={9}
+              className="type-measure"
+              fillClassName="fill-white"
+            >
+              {side.metres.toFixed(1)} m
+            </HaloText>
+          </motion.g>
         ))}
 
         {/* ── Lettering inside the parcel ───────────────────────────────── */}
-        <motion.text
-          x="236"
-          y="232"
-          fontSize="27"
-          strokeWidth="9"
-          strokeLinejoin="round"
-          className={cn("fill-white font-semibold", KNOCKOUT)}
-          initial={false}
-          {...fade(layers.surveyNo, 0.5, 0.3)}
-        >
-          {exampleParcel.surveyNo}
-        </motion.text>
+        <motion.g initial={false} {...fade(layers.surveyNo, 0.5, 0.3)}>
+          <HaloText
+            x="236"
+            y="232"
+            fontSize="27"
+            halo={KNOCKOUT}
+            haloWidth={9}
+            className="font-semibold"
+            fillClassName="fill-white"
+          >
+            {exampleParcel.surveyNo}
+          </HaloText>
+        </motion.g>
 
         <motion.g initial={false} {...fade(layers.usable, 0.5, 0.3)}>
           <rect x="330" y="352" width="296" height="100" className="fill-ink-950" />
