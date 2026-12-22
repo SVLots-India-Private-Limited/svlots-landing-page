@@ -17,7 +17,7 @@ import { flyerSteps, propertyModels } from "@/content/models";
 export const metadata: Metadata = {
   title: "Property Models",
   description:
-    "Five property models from SV Lots — Revenue, Layout, Rental, Sites and Building. Capture a property's details, add media, and generate a professional flyer you can download and share.",
+    "Five property models from SV Lots: Revenue, Layout, Rental, Sites and Building. Capture a property's details, add media, and generate a professional flyer you can download and share.",
   alternates: { canonical: "/property-models" },
 };
 
@@ -46,7 +46,7 @@ export default function PropertyModelsPage() {
           <SectionHeading
             eyebrow="How it works"
             title="Four steps, no design work"
-            intro="The same flow across every live model — the tool handles the layout so you only supply the facts and the photographs."
+            intro="The same flow across every live model: the tool handles the layout so you only supply the facts and the photographs."
           />
 
           <Stagger className="mt-14 grid gap-px overflow-hidden rounded-card border border-ink-200 bg-ink-200 sm:grid-cols-2 lg:grid-cols-4">
@@ -146,7 +146,7 @@ export default function PropertyModelsPage() {
               Flyers generated from real listings
             </h2>
             <p className="mt-5 max-w-2xl text-lg leading-relaxed text-ink-300">
-              Each of these was produced from a single form submission — no designer
+              Each of these was produced from a single form submission, with no designer
               involved.
             </p>
           </Reveal>
@@ -158,7 +158,7 @@ export default function PropertyModelsPage() {
                   <div className="overflow-hidden rounded-card border border-white/10 bg-white/5">
                     <Image
                       src={flyer.src}
-                      alt={`Generated property flyer — ${flyer.label}`}
+                      alt={`Generated property flyer: ${flyer.label}`}
                       placeholder="blur"
                       sizes="(min-width: 1024px) 22vw, (min-width: 640px) 45vw, 90vw"
                       className="size-full object-cover transition-transform duration-700 ease-brand hover:scale-[1.03]"

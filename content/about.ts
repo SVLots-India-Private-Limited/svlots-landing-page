@@ -37,7 +37,12 @@ export type Leader = {
    * Which photograph in assets/images/people to show, or null for the
    * typographic plate. The About page maps each key to its image.
    */
-  portrait: "managing-director" | "chief-technology-officer" | null;
+  portrait:
+    | "chief-executive-officer"
+    | "chief-technology-officer"
+    | "chief-growth-advisor"
+    | "civil-engineer"
+    | null;
 };
 
 export const leadership: Leader[] = [
@@ -45,40 +50,46 @@ export const leadership: Leader[] = [
     name: "Sathyananda S Raj",
     role: "Co-Founder & CEO",
     paragraphs: [
-      "Sathyananda S Raj brings over three decades of exceptional experience in civil engineering and property development to SV Lots India Private Limited. Alongside his role as a consultant, he has earned recognition from Guinness World Records for his works.",
-      "He has managed major irrigation, road and land development projects as a technical consultant. As Managing Partner of Spectra Associates and Director of AMACS Tumakuru, he has shown remarkable leadership.",
+      "Sathyananda S Raj brings over three decades of experience in civil engineering and property development to SV Lots. He has managed major irrigation, road and land development projects, and has been recognised by Guinness World Records for his work.",
     ],
     credentials: [
-      "Chairman 2025, J Com Tumkur Table 1.0",
       "Founder, Chirantana Foundation Trust",
-      "District Coordinator, Swadeshi Jagaran Manch",
       "Managing Partner, Spectra Associates",
       "Director, AMACS Tumakuru",
     ],
-    portrait: "managing-director",
+    portrait: "chief-executive-officer",
   },
   {
     name: "Koushik Sathish",
     role: "Co-Founder & CTO",
     paragraphs: [
-      "Koushik Sathish brings more than ten years in the software industry, most of them building SaaS products, and five years working in the civil engineering space. He leads technology at SV Lots, and the combination is the point: the software is built with a working understanding of how land is surveyed, developed and documented.",
-      "Technically, he is responsible for the architecture behind the SVLots platform: one property record shared by every module, so documents, survey data, site reports and sales all hang off the same source of truth. That means multi-tenant workspaces with role-based access, geospatial survey data such as boundaries and plot layers set against the document record, and phone-first site reporting built for the conditions on a construction site.",
+      "Koushik Sathish brings more than ten years in software, mostly in SaaS, and five years in civil engineering. He leads technology at SV Lots and the architecture behind the SVLots platform, where documents, survey data, site reports and sales share one property record.",
     ],
     credentials: [
       "10+ years in software, SaaS products",
       "5 years in civil engineering",
       "Architecture of the SVLots platform",
-      "SVLots Record360, Build and Sales",
     ],
     portrait: "chief-technology-officer",
+  },
+  {
+    name: "Nagesh M L",
+    role: "Chief Growth Advisor, Sales & Marketing",
+    paragraphs: [
+      "A serial entrepreneur and CEO of the Atharva Group of Businesses, Nagesh M L guides SV Lots' sales and marketing strategy. He also heads Atharva Realty & Co and Atharva Branding Businesses, with hands-on experience in real estate, branding and building businesses.",
+    ],
+    credentials: [
+      "Serial entrepreneur",
+      "CEO, Atharva Group of Businesses",
+      "Head, Atharva Realty & Co",
+    ],
+    portrait: "chief-growth-advisor",
   },
   {
     name: "Ram Murthy",
     role: "Chief Mentor",
     paragraphs: [
-      "Ram Murthy is a highly accomplished civil engineer with over 30 years of experience across the engineering and real estate sectors, providing invaluable insight to organisations in a range of industries.",
-      "With a strong academic background and additional training in project management, he offers extensive knowledge in construction, land development and infrastructure, having led numerous large-scale projects with a focus on quality and efficiency.",
-      "As Chief Mentor he works closely with the team on technical training, project best practices and the continuous improvement of SV Lots' operational standards, mentoring emerging talent along the way.",
+      "Ram Murthy is a civil engineer with over 30 years of experience across engineering and real estate, with deep knowledge of construction, land development and infrastructure. As Chief Mentor, he guides the team on technical training and project best practices.",
     ],
     credentials: [
       "30+ years in engineering and real estate",
@@ -87,11 +98,24 @@ export const leadership: Leader[] = [
     ],
     portrait: null,
   },
+  {
+    name: "Chandrashekar",
+    role: "Civil Engineer, Projects & Execution",
+    paragraphs: [
+      "Chandrashekar is the civil engineer for projects and execution at SV Lots, covering construction, site supervision and quality control. He also handles quantity estimation, project planning and technical due diligence on properties.",
+    ],
+    credentials: [
+      "Site inspection and supervision",
+      "Quantity estimation and BOQ",
+      "Property technical due diligence",
+    ],
+    portrait: "civil-engineer",
+  },
 ];
 
 export const vision = {
   title: "Our Vision",
-  body: "To be a leading real estate platform recognised for delivering exceptional value in property investments, fostering sustainable development and enhancing the quality of life for our clients — empowering individuals and families with high-quality residential plots that offer long-term benefits and a promising future.",
+  body: "To be a leading real estate platform recognised for delivering exceptional value in property investments, fostering sustainable development and enhancing the quality of life for our clients, empowering individuals and families with high-quality residential plots that offer long-term benefits and a promising future.",
 };
 
 export const mission = {

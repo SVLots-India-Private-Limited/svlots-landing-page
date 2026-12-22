@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 const steps = [
   {
     title: "Walk the boundary",
-    body: "Measure each side in order around the plot — clockwise or anticlockwise, as long as you keep going the same way.",
+    body: "Measure each side in order around the plot, clockwise or anticlockwise, as long as you keep going the same way.",
   },
   {
     title: "Measure the diagonals",
@@ -35,7 +35,7 @@ export default function AreaCalculatorPage() {
         title="Land area calculator"
         image={plotMeasurement}
         imageAlt=""
-        intro="Irregular plots rarely have a neat formula. Enter the side lengths and diagonals and this works out the area — in square metres, square feet, guntha or acres."
+        intro="Irregular plots rarely have a neat formula. Enter the side lengths and diagonals and this works out the area, in square metres, square feet, guntha or acres."
       />
 
       <Section>
@@ -73,7 +73,7 @@ export default function AreaCalculatorPage() {
             </h2>
             <p className="mt-3 max-w-xl text-ink-300">
               Our surveyors produce georeferenced reports that a bank or a buyer will
-              accept — which a tape measure and a calculator cannot.
+              accept, which a tape measure and a calculator cannot.
             </p>
           </div>
           <ButtonLink href="/contact?service=precision-land-surveying" size="lg">

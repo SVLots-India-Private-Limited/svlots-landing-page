@@ -260,17 +260,16 @@ function MobileNav({ pathname }: { pathname: string }) {
                 </Link>
                 {item.children && (
                   <div className="mb-1 ml-4 border-l border-white/10 pl-3">
-                    {item.children
-                      .filter((child) => child.href !== item.href)
-                      .map((child) => (
-                        <Link
-                          key={child.href}
-                          href={child.href}
-                          className="block rounded-lg px-3 py-2 text-sm text-ink-400 transition-colors hover:bg-white/5 hover:text-white"
-                        >
-                          {child.label}
-                        </Link>
-                      ))}
+                    {item.children.map((child) => (
+                      <Link
+                        key={child.href}
+                        href={child.href}
+                        onClick={() => setOpen(false)}
+                        className="block rounded-lg px-3 py-2 text-sm text-ink-400 transition-colors hover:bg-white/5 hover:text-white"
+                      >
+                        {child.label}
+                      </Link>
+                    ))}
                   </div>
                 )}
               </div>

@@ -127,7 +127,7 @@ export function AreaCalculator() {
             ))}
           </div>
           <p className="mt-3 text-xs leading-relaxed text-ink-500">
-            {shape.legacyLabel} — {shape.sides} sides
+            {shape.legacyLabel}, {shape.sides} sides
             {shape.diagonals > 0 &&
               `, ${shape.diagonals} diagonal${shape.diagonals > 1 ? "s" : ""} from corner 1`}
             .
@@ -309,7 +309,7 @@ export function AreaCalculator() {
 
         <p className="mt-4 text-xs leading-relaxed text-ink-500">
           Results are indicative. For registration, lending or any legal purpose, use a
-          georeferenced survey —{" "}
+          georeferenced survey:{" "}
           <Link href="/end-to-end" className="underline hover:text-gold-700">
             Get the surveyed area on your property record
           </Link>

@@ -29,8 +29,8 @@ export async function sendLeadEmail(lead: {
   if (!apiKey || !to) return false;
 
   const subject = lead.service
-    ? `Website enquiry — ${lead.service} — ${lead.name}`
-    : `Website enquiry — ${lead.name}`;
+    ? `Website enquiry: ${lead.service}, ${lead.name}`
+    : `Website enquiry: ${lead.name}`;
 
   const rows: [string, string][] = [
     ["Name", lead.name],
@@ -46,7 +46,7 @@ export async function sendLeadEmail(lead: {
     "Message:",
     lead.message,
     "",
-    "—",
+    "-",
     `${site.legalName}, ${formattedAddress}`,
   ].join("\n");
 

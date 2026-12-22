@@ -29,7 +29,7 @@ export async function generateMetadata(
     title: project.title,
     description:
       project.description ||
-      `${project.title}${project.location ? ` in ${project.location}` : ""} — represented by SV Lots.`,
+      `${project.title}${project.location ? ` in ${project.location}` : ""}, represented by SV Lots.`,
     alternates: { canonical: `/projects/${slug}` },
     openGraph: {
       title: project.title,

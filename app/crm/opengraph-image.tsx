@@ -5,7 +5,7 @@ import { site } from "@/lib/site";
 
 export const size = ogImageSize;
 export const contentType = "image/png";
-export const alt = `${site.crm.name} — CRM for real-estate consultants`;
+export const alt = `${site.crm.name} | CRM for real-estate consultants`;
 
 export default async function Image() {
   return pageOgImage({

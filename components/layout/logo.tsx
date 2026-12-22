@@ -22,7 +22,7 @@ export function Logo({
     <Link
       href="/"
       className={cn("group flex items-center gap-3", className)}
-      aria-label={`${site.legalName} — home`}
+      aria-label={`${site.legalName}, home`}
     >
       <Image
         src={mark}

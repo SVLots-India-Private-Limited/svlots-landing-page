@@ -32,7 +32,7 @@ const inter = Inter({
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name} — ${site.tagline}`,
+    default: `${site.name} | ${site.tagline}`,
     template: `%s · ${site.name}`,
   },
   description: site.description,
@@ -82,7 +82,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${playfair.variable} ${inter.variable}`}>
+    // suppressHydrationWarning: the inline script below may add
+    // data-motion-fallback to <html> before React hydrates (slow first load);
+    // SmoothScroll removes it again once hydration has run.
+    <html
+      lang="en"
+      className={`${playfair.variable} ${inter.variable}`}
+      suppressHydrationWarning
+    >
       <head>
         {/* Scroll-reveal primitives render an inline opacity:0 on the server.
             Without JS that state would never clear, hiding the page content.

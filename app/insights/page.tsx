@@ -23,7 +23,7 @@ export default function InsightsPage() {
         eyebrow="Insights"
         title="What we have learned, written down"
         accentWords={[4]}
-        intro="Practical notes on documentation, land value and the market — written for people making an actual decision."
+        intro="Practical notes on documentation, land value and the market, written for people making an actual decision."
       />
 
       <Section>

@@ -12,7 +12,7 @@ import { facetsOf, getProjects } from "@/lib/api/svlots";
 export const metadata: Metadata = {
   title: "Projects",
   description:
-    "Residential and commercial projects represented by SV Lots across Bengaluru and Tumkur district — filter by location and property type.",
+    "Residential and commercial projects represented by SV Lots across Bengaluru and Tumkur district. Filter by location and property type.",
   alternates: { canonical: "/projects" },
 };
 
