@@ -37,13 +37,13 @@ export type Leader = {
    * Which photograph in assets/images/people to show, or null for the
    * typographic plate. The About page maps each key to its image.
    */
-  portrait: "managing-director" | "chief-product-officer" | null;
+  portrait: "managing-director" | "chief-technology-officer" | null;
 };
 
 export const leadership: Leader[] = [
   {
     name: "Sathyananda S Raj",
-    role: "CEO & Founder",
+    role: "Co-Founder & CEO",
     paragraphs: [
       "Sathyananda S Raj brings over three decades of exceptional experience in civil engineering and property development to SV Lots India Private Limited. Alongside his role as a consultant, he has earned recognition from Guinness World Records for his works.",
       "He has managed major irrigation, road and land development projects as a technical consultant. As Managing Partner of Spectra Associates and Director of AMACS Tumakuru, he has shown remarkable leadership.",
@@ -59,13 +59,18 @@ export const leadership: Leader[] = [
   },
   {
     name: "Koushik Sathish",
-    role: "Co-Founder & CPO",
+    role: "Co-Founder & CTO",
     paragraphs: [
-      "Koushik Sathish leads product and engineering at SV Lots. He is responsible for the platform that carries a property from its first land check through to plot sales, and for the team that builds it.",
-      "His work is turning the way experienced surveyors and property professionals check land into software that developers, landowners and lenders can rely on.",
+      "Koushik Sathish brings more than ten years in the software industry, most of them building SaaS products, and five years working in the civil engineering space. He leads technology at SV Lots, and the combination is the point: the software is built with a working understanding of how land is surveyed, developed and documented.",
+      "Technically, he is responsible for the architecture behind the SVLots platform: one property record shared by every module, so documents, survey data, site reports and sales all hang off the same source of truth. That means multi-tenant workspaces with role-based access, geospatial survey data such as boundaries and plot layers set against the document record, and phone-first site reporting built for the conditions on a construction site.",
     ],
-    credentials: ["Product and engineering", "SV Lots platform and Sales CRM"],
-    portrait: "chief-product-officer",
+    credentials: [
+      "10+ years in software, SaaS products",
+      "5 years in civil engineering",
+      "Architecture of the SVLots platform",
+      "SVLots Record360, Build and Sales",
+    ],
+    portrait: "chief-technology-officer",
   },
   {
     name: "Ram Murthy",

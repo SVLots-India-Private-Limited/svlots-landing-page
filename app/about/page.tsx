@@ -2,7 +2,7 @@ import { Check, Quote } from "lucide-react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import skylineNight from "@/assets/images/hero/skyline-night.webp";
-import chiefProductOfficer from "@/assets/images/people/chief-product-officer.jpeg";
+import chiefTechnologyOfficer from "@/assets/images/people/chief-product-officer.png";
 import managingDirector from "@/assets/images/people/managing-director.webp";
 import sustainability from "@/assets/images/sections/sustainability.webp";
 import { PageHero } from "@/components/layout/page-hero";
@@ -15,7 +15,7 @@ import { leadership, mission, story, strengths, vision } from "@/content/about";
 
 const portraits = {
   "managing-director": managingDirector,
-  "chief-product-officer": chiefProductOfficer,
+  "chief-technology-officer": chiefTechnologyOfficer,
 };
 
 export const metadata: Metadata = {
