@@ -40,5 +40,11 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-# design review captures
-/.impeccable/review/
+# design tool scratch files
+/.impeccable/
+
+# internal planning documents, never published
+/SVLots*Property Life Cycle*.pdf
+
+# stray pnpm file; this project uses npm
+pnpm-workspace.yaml
