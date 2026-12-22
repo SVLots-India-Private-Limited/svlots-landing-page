@@ -1,5 +1,6 @@
 "use client";
 
+import { HaloText } from "@/components/survey/halo-text";
 import { motion, useReducedMotion } from "motion/react";
 import { useId } from "react";
 import { useChapterActive } from "@/components/motion/scroll-chapters";
@@ -324,16 +325,18 @@ export function ModuleDrawing({ stage }: { stage: ModuleKey }) {
                   strokeDasharray="10 8"
                   className={planned ? "stroke-ink-300" : "stroke-gold-300"}
                 />
-                <text
+                <HaloText
                   x={road.x1 - 10}
                   y={road.y + road.height / 2 + 5}
                   textAnchor="end"
                   fontSize="14"
-                  className="type-label fill-ink-500 stroke-surface-warm [paint-order:stroke]"
-                  strokeWidth="5"
+                  halo="stroke-surface-warm"
+                  haloWidth={5}
+                  className="type-label"
+                  fillClassName="fill-ink-500"
                 >
                   {`Road ${index + 1}`}
-                </text>
+                </HaloText>
               </motion.g>
             );
           })}
@@ -569,16 +572,18 @@ function OwnerWatch({
         animate={{ opacity: on ? 1 : 0, y: on ? 0 : 8 }}
         transition={reduced ? { duration: 0 } : { duration: 0.5, delay: 1.1, ease: EASE }}
       >
-        <text
+        <HaloText
           x={cx}
           y={plot.y - 14}
           textAnchor="middle"
           fontSize="15"
-          className="type-label fill-gold-700 stroke-surface-warm [paint-order:stroke]"
-          strokeWidth="6"
+          halo="stroke-surface-warm"
+          haloWidth={6}
+          className="type-label"
+          fillClassName="fill-gold-700"
         >
           Plot 14
-        </text>
+        </HaloText>
       </motion.g>
     </g>
   );
