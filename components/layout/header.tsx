@@ -67,7 +67,7 @@ export function Header() {
             variant="onDark"
             className="hidden sm:inline-flex"
           >
-            Contact Us
+            Book a demo
           </ButtonLink>
           <MobileNav pathname={pathname} />
         </div>
@@ -178,7 +178,7 @@ function NavDropdown({
       <div
         id={menuId}
         hidden={!open}
-        className="absolute top-full left-0 mt-2 w-72 overflow-hidden rounded-card border border-white/10 bg-ink-900/97 p-2 shadow-lift backdrop-blur-lg"
+        className="absolute top-full right-0 mt-2 w-72 overflow-hidden rounded-card border border-white/10 bg-ink-900/97 p-2 shadow-lift backdrop-blur-lg"
       >
         {item.children?.map((child) => (
           <Link
@@ -247,6 +247,7 @@ function MobileNav({ pathname }: { pathname: string }) {
               <div key={item.href}>
                 <Link
                   href={item.href}
+                  onClick={() => setOpen(false)}
                   aria-current={isActive(item.href, pathname) ? "page" : undefined}
                   className={cn(
                     "block rounded-lg px-4 py-3 text-lg transition-colors",
@@ -290,7 +291,7 @@ function MobileNav({ pathname }: { pathname: string }) {
 
           <div className="shrink-0 border-t border-white/10 p-5">
             <ButtonLink href="/contact" className="w-full" size="md">
-              Contact Us
+              Book a demo
             </ButtonLink>
           </div>
         </Dialog.Content>

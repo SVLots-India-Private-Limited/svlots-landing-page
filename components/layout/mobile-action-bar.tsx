@@ -44,7 +44,7 @@ export function MobileActionBar() {
         >
           <Send aria-hidden="true" className="size-4 text-gold-400" />
           <span className="text-2xs font-semibold tracking-[0.12em] uppercase">
-            Enquire
+            Book a demo
           </span>
         </Link>
       </div>

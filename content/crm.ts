@@ -3,13 +3,22 @@
  *
  * Every capability named here exists in the product today (bhoomi-crm,
  * docs/feature-status.md). Keep it that way: no AI claims until the assistant
- * ships, no lead import until there is one, and pricing stays "early access"
- * until there is billing to describe.
+ * ships, and no lead import until there is one.
+ *
+ * Prices are never typed here: /crm reads them from the CRM's public
+ * GET /api/v1/plans (lib/api/crm-plans.ts). Online payment is not live yet, so
+ * nothing here may promise card payment, auto-renewal or invoices.
  */
 
 import { site } from "@/lib/site";
 
 export const crmSignupUrl = `${site.crm.url}/signup`;
+
+/** The offer, given the trial length the CRM reports (14 days when unknown). */
+export const trialOffer = (trialDays: number) => `${trialDays}-day free trial`;
+
+/** Label for every primary sign-up button on /crm. */
+export const trialCta = (trialDays: number) => `Start your ${trialDays}-day free trial`;
 
 /** Enquiry type the "Talk to us" form sends, and how the lead is titled. */
 export const crmEnquiry = { slug: "bhoomi-crm", title: "SVLots Sales CRM" } as const;
@@ -20,7 +29,11 @@ export const crmHero = {
   accentWords: [3],
   intro:
     "The CRM built for Indian real-estate consultants. Leads from every ad and portal, WhatsApp and calls, site visits, inventory and bookings — in one workspace your whole team shares.",
-  assurances: ["Free during early access", "No card required", "Set up in minutes"],
+  assurances: (trialDays: number) => [
+    trialOffer(trialDays),
+    "No card required",
+    "Set up in minutes",
+  ],
 };
 
 /* ── Act one: the chaos ─────────────────────────────────────────────────── */
@@ -263,28 +276,80 @@ export const steps = {
 
 export const pricing = {
   eyebrow: "Pricing",
-  title: "Free during early access",
-  body: "No card, no trial clock. Every feature on this page is included while SVLots Sales is in early access.",
+  /** Shown with prices from the CRM. */
+  title: "Pricing that grows with your team",
+  body: (trialDays: number) =>
+    `Start with a ${trialDays}-day free trial, no card required. Prices are per workspace, before GST, which is shown separately.`,
+  /** Shown when the CRM's price list cannot be reached. */
+  fallbackTitle: (trialDays: number) => `Try SVLots Sales free for ${trialDays} days`,
+  fallbackBody:
+    "No card required. Create your workspace and work with your own leads from day one. For plans and pricing for your team, message or call us.",
+  /** The discount is computed from the CRM's prices, never typed here. */
+  annualLabel: (discount: { percent: number; upTo: boolean } | null) =>
+    discount
+      ? `Annual · Save ${discount.upTo ? "up to " : ""}${discount.percent}%`
+      : "Annual",
+  annualSaving: (saving: { amount: string; percent: number }) =>
+    saving.percent > 0
+      ? `Save ${saving.percent}% · ${saving.amount} a year vs monthly`
+      : `Save ${saving.amount} a year vs monthly`,
+  customPrice: "Custom pricing",
+  contactLabel: "Contact us",
+  talkLabel: "Talk to us",
+  callLabel: "or call",
+  enterpriseMessage: "Hi, I'd like to know about SVLots Sales CRM Enterprise pricing.",
+  pricingMessage: "Hi, I'd like to know about SVLots Sales CRM plans and pricing.",
+  helpLine: "Not sure which plan fits your team?",
+  gstNote: (gstPercent: string) => `All prices exclude GST at ${gstPercent}%.`,
   footnote:
     "WhatsApp, SMS and calling use your own Meta, SMS and Exotel accounts, which charge at their own rates.",
-  included: [
-    "Leads, pipelines and follow-ups",
-    "Your whole team",
-    "Inventory, maps and bookings",
-    "WhatsApp, SMS and calls",
-    "Automations and reports",
-    "API and webhooks",
-  ],
 };
 
-export const faqs = [
+/**
+ * Entitlement keys worth naming on a plan card, in display order. A label shows
+ * when any of its keys is enabled; each card lists only what its plan adds over
+ * the one before it.
+ */
+export const planFeatures: { keys: string[]; label: string }[] = [
+  { keys: ["area.leads", "area.pipelines"], label: "Leads & pipelines" },
+  { keys: ["area.tasks"], label: "Tasks & follow-ups" },
+  { keys: ["area.insights"], label: "Dashboards" },
+  { keys: ["area.calls"], label: "Call logging" },
+  { keys: ["area.documents"], label: "Documents" },
+  { keys: ["area.lead_capture"], label: "Meta lead ads" },
+  { keys: ["area.projects", "area.inventory"], label: "Projects & inventory" },
+  { keys: ["area.maps"], label: "Layout maps" },
+  { keys: ["area.site_visits"], label: "Site visits" },
+  { keys: ["area.bookings", "area.payments"], label: "Bookings & payments" },
+  { keys: ["area.whatsapp"], label: "WhatsApp inbox" },
+  { keys: ["area.sms"], label: "SMS" },
+  { keys: ["area.automations"], label: "Automations" },
+  {
+    keys: ["area.referral_partners", "area.commissions"],
+    label: "Referral partners & commissions",
+  },
+  { keys: ["area.teams"], label: "Teams" },
+  { keys: ["area.reports"], label: "Reports" },
+  { keys: ["area.campaigns"], label: "Campaigns" },
+  { keys: ["area.audit_logs"], label: "Audit log" },
+  { keys: ["area.api_webhooks"], label: "API & webhooks" },
+  { keys: ["area.attendance"], label: "Team attendance" },
+];
+
+/** `null` is unlimited. */
+export const aiQualificationsLabel = (limit: number | null) =>
+  limit === null
+    ? "Unlimited AI lead qualifications"
+    : `${limit.toLocaleString("en-IN")} AI lead qualifications / month`;
+
+export const crmFaqs = (trialDays: number) => [
   {
     q: "Who is SVLots Sales for?",
     a: "Real-estate consultants, channel partners and brokerages in India who sell for developers — from a two-person office to a team spread across cities.",
   },
   {
-    q: "Is it really free?",
-    a: "Yes. SVLots Sales is free while it is in early access, and you do not need a card to sign up.",
+    q: "How does the free trial work?",
+    a: `Every new workspace gets ${trialDays} days free, and you do not need a card to sign up. When you are ready to carry on, talk to us and we will set you up on the plan that fits your team.`,
   },
   {
     q: "Do I need the WhatsApp Business API?",
@@ -320,5 +385,5 @@ export const talkToUs = {
 export const homeTeaser = {
   eyebrow: "New from SV Lots",
   title: "SVLots Sales CRM for real-estate consultants",
-  body: "The software we run our own sales on — leads, WhatsApp, site visits, inventory and bookings in one place. Free during early access.",
+  body: "The software we run our own sales on — leads, WhatsApp, site visits, inventory and bookings in one place. Try it free, no card required.",
 };

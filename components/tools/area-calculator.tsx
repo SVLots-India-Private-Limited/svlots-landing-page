@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+
 import { RotateCcw, TriangleAlert } from "lucide-react";
 import { useId, useState } from "react";
 import { Field, fieldBorder, inputClasses } from "@/components/forms/field";
@@ -307,10 +309,10 @@ export function AreaCalculator() {
 
         <p className="mt-4 text-xs leading-relaxed text-ink-500">
           Results are indicative. For registration, lending or any legal purpose, use a
-          georeferenced survey by a licensed surveyor —{" "}
-          <a href="/services" className="underline hover:text-gold-700">
-            we can carry one out
-          </a>
+          georeferenced survey —{" "}
+          <Link href="/end-to-end" className="underline hover:text-gold-700">
+            Get the surveyed area on your property record
+          </Link>
           .
         </p>
       </div>

@@ -7,9 +7,9 @@
 export const site = {
   name: "SV Lots",
   legalName: "SV Lots India Pvt Ltd",
-  tagline: "Elevating Value of Property",
+  tagline: "From property records to property outcomes",
   description:
-    "SV Lots is a dedicated real estate platform in Tumkur, Karnataka — land surveying, valuation, layout development and property solutions that raise the long-term value of your investment.",
+    "Software for a property's whole life: SVLots Record360, SVLots Platform, SVLots Build and SVLots Sales carry its documents, survey and plan, development, sale and upkeep on one record.",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://svlots.com",
 
   email: "info@svlots.com",
@@ -50,6 +50,12 @@ export const site = {
     url: "https://crm.svlots.com",
   },
 
+  /** Construction operations for contractors; in a paid pilot (Build D-140). */
+  build: {
+    name: "SVLots Build",
+    url: "https://build.svlots.com",
+  },
+
   /** Sibling products the "Get Access" CTAs point at. */
   external: {
     revenueModel: "https://sathyananda.balajitransports.in",
@@ -60,6 +66,10 @@ export const site = {
 
 export const telHref = `tel:${site.phone.e164}`;
 export const whatsappHref = `https://wa.me/${site.whatsapp}`;
+
+/** WhatsApp chat with a message already typed in. */
+export const whatsappMessageHref = (text: string) =>
+  `${whatsappHref}?text=${encodeURIComponent(text)}`;
 
 export const formattedAddress = [
   site.address.line1,
@@ -74,57 +84,63 @@ export type NavItem = {
 };
 
 export const primaryNav: NavItem[] = [
-  { label: "About", href: "/about" },
   {
-    label: "Services",
-    href: "/services",
+    label: "Platform",
+    href: "/end-to-end",
     children: [
       {
-        label: "All services",
-        href: "/services",
-        description: "Survey, valuation, infrastructure, supervision and more",
+        label: "End to end",
+        href: "/end-to-end",
+        description:
+          "Five software modules on one record, from first document to lifelong care",
       },
       {
-        label: "SVLots Sales CRM",
+        label: "SVLots Sales",
         href: "/crm",
-        description: "The CRM for real estate consultants, free during early access",
+        description: "The CRM that sells every plot and flat",
+      },
+      {
+        label: "SVLots Build",
+        href: "/build",
+        description: "Daily reports, materials, labour and money across sites",
       },
     ],
   },
-  { label: "Projects", href: "/projects" },
+  { label: "The record", href: "/#record" },
+  { label: "For lenders", href: "/#lenders" },
   {
-    label: "Property Models",
-    href: "/property-models",
+    label: "Company",
+    href: "/about",
     children: [
+      { label: "About", href: "/about", description: "Who is behind SV Lots" },
+      { label: "Projects", href: "/projects", description: "Layouts and developments" },
       {
-        label: "All models",
+        label: "Property models",
         href: "/property-models",
-        description: "Revenue, Layout, Sites, Building and Rental models",
+        description: "Revenue, layout, sites, building and rental models",
       },
-      {
-        label: "Area Calculator",
-        href: "/tools/area-calculator",
-        description: "Measure irregular plots from side lengths",
-      },
+      { label: "Gallery", href: "/gallery" },
+      { label: "Insights", href: "/insights" },
     ],
   },
-  { label: "Gallery", href: "/gallery" },
-  { label: "Insights", href: "/insights" },
 ];
 
 export const footerNav = {
-  company: [
-    { label: "About Us", href: "/about" },
-    { label: "Services", href: "/services" },
-    { label: "Projects", href: "/projects" },
-    { label: "Property Models", href: "/property-models" },
+  product: [
+    { label: "End to end", href: "/end-to-end" },
+    { label: "The record", href: "/#record" },
+    { label: "For lenders", href: "/#lenders" },
+    { label: "SVLots Sales", href: "/crm" },
+    { label: "SVLots Build", href: "/build" },
+    { label: "Area calculator", href: "/tools/area-calculator" },
   ],
-  explore: [
+  company: [
+    { label: "About", href: "/about" },
+    { label: "Projects", href: "/projects" },
+    { label: "Property models", href: "/property-models" },
     { label: "Gallery", href: "/gallery" },
     { label: "Insights", href: "/insights" },
-    { label: "Area Calculator", href: "/tools/area-calculator" },
-    { label: "SVLots Sales CRM", href: "/crm" },
-    { label: "Contact Us", href: "/contact" },
+    { label: "Contact", href: "/contact" },
   ],
   legal: [
     { label: "Privacy Policy", href: "/privacy-policy" },

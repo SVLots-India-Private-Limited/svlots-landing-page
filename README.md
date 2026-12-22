@@ -40,6 +40,10 @@ Every variable is documented in [.env.example](.env.example). The ones without d
 | `AWS_ACCESS_KEY_ID` / `AWS_SECRET_ACCESS_KEY` | Reading project images from the private S3 bucket. Falls back to the legacy encrypted-credential endpoints if unset — see the warning in `.env.example`. |
 | `RESEND_API_KEY` / `LEAD_NOTIFY_TO` | Emailing enquiries. Without it the visitor's **message text** may not be captured, because the upstream `AddServiceRequest` endpoint has no message field. |
 
+Optional: `CRM_API_URL` overrides the Bhoomi CRM origin that `/crm` reads its plans and prices
+from (`GET /api/v1/plans`, default `https://crm.svlots.com`, refreshed hourly). If that request
+fails, the pricing section falls back to the free trial and "Talk to us", with no prices.
+
 **One assignment per line, and keep the trailing newline.** A line that runs into the next
 assignment silently corrupts the first value.
 

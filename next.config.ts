@@ -19,6 +19,8 @@ const legacyRedirects = [
   { source: "/calculator", destination: "/tools/area-calculator" },
   { source: "/projectform", destination: "/admin/projects" },
   { source: "/loginmodule/login", destination: "/login" },
+  // SVLots presents itself as a software company (founder, 22 Dec 2026).
+  { source: "/services", destination: "/end-to-end" },
 ];
 
 const nextConfig: NextConfig = {

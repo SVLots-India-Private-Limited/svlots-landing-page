@@ -12,7 +12,7 @@ import {
 import { submitLead } from "@/app/contact/actions";
 import { Field, fieldBorder, inputClasses } from "@/components/forms/field";
 import { Button, ButtonLink } from "@/components/ui/button";
-import { services } from "@/content/services";
+import { enquiryTopics } from "@/content/enquiry";
 import { site, telHref, whatsappHref } from "@/lib/site";
 import { initialLeadState } from "@/lib/validation/lead";
 import { cn } from "@/lib/utils";
@@ -44,7 +44,7 @@ export function ContactForm({
   const [selectedService, setSelectedService] = useState("");
   useEffect(() => {
     const slug = new URLSearchParams(window.location.search).get("service") ?? "";
-    if (services.some((service) => service.slug === slug)) setSelectedService(slug);
+    if (enquiryTopics.some((topic) => topic.slug === slug)) setSelectedService(slug);
   }, []);
 
   // Time-to-fill, used server-side as a bot signal.
@@ -209,9 +209,9 @@ export function ContactForm({
               className={cn(inputClasses, fieldBorder(), "appearance-none")}
             >
               <option value="">General enquiry</option>
-              {services.map((service) => (
-                <option key={service.slug} value={service.slug}>
-                  {service.title}
+              {enquiryTopics.map((topic) => (
+                <option key={topic.slug} value={topic.slug}>
+                  {topic.title}
                 </option>
               ))}
             </select>

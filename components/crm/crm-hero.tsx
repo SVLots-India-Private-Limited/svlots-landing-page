@@ -6,13 +6,13 @@ import { ScrollTilt } from "@/components/motion/scroll-tilt";
 import { TextMask } from "@/components/motion/text-mask";
 import { ButtonLink } from "@/components/ui/button";
 import { Container, Eyebrow } from "@/components/ui/section";
-import { crmHero, crmSignupUrl } from "@/content/crm";
+import { crmHero, crmSignupUrl, trialCta } from "@/content/crm";
 
 /**
  * Opening: the promise, the two ways in, and the product itself — tipped back
  * in perspective and settling flat as the visitor starts to scroll.
  */
-export function CrmHero() {
+export function CrmHero({ trialDays }: { trialDays: number }) {
   return (
     <section className="relative grain isolate overflow-hidden bg-ink-950 pt-18">
       {/* Gold light behind the product shot */}
@@ -41,7 +41,7 @@ export function CrmHero() {
 
         <Reveal delay={0.3} className="mt-9 flex flex-wrap justify-center gap-4">
           <ButtonLink href={crmSignupUrl} external size="lg">
-            Start free
+            {trialCta(trialDays)}
           </ButtonLink>
           <ButtonLink href="#talk-to-us" size="lg" variant="onDark">
             Talk to us
@@ -50,7 +50,7 @@ export function CrmHero() {
 
         <Reveal delay={0.4}>
           <ul className="mt-7 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-ink-400">
-            {crmHero.assurances.map((item) => (
+            {crmHero.assurances(trialDays).map((item) => (
               <li key={item} className="flex items-center gap-2">
                 <Check aria-hidden="true" className="size-4 text-gold-400" />
                 {item}

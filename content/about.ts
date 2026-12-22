@@ -10,7 +10,7 @@ export const story = {
   title: "Property value, measured properly",
   paragraphs: [
     "SV Lots is a real estate platform dedicated to maximising property value, ensuring each investment benefits buyers beyond financial gain alone. We believe true property value rests on several key factors: proper documentation, strategic location, ease of access, environmental sustainability, and essential amenities.",
-    "Our services help clients identify properties with high growth potential while ensuring legal security and environmental responsibility. Our goal is to offer properties that are not only resellable but future-proof, providing lasting value.",
+    "Our software helps clients identify properties with high growth potential while ensuring legal security and environmental responsibility. Our goal is to offer properties that are not only resellable but future-proof, providing lasting value.",
   ],
 };
 
@@ -33,8 +33,11 @@ export type Leader = {
   role: string;
   paragraphs: string[];
   credentials: string[];
-  /** Only the Managing Director has a photograph — see docs/asset-spec.md. */
-  hasPortrait: boolean;
+  /**
+   * Which photograph in assets/images/people to show, or null for the
+   * typographic plate. The About page maps each key to its image.
+   */
+  portrait: "managing-director" | "chief-product-officer" | null;
 };
 
 export const leadership: Leader[] = [
@@ -52,7 +55,17 @@ export const leadership: Leader[] = [
       "Managing Partner, Spectra Associates",
       "Director, AMACS Tumakuru",
     ],
-    hasPortrait: true,
+    portrait: "managing-director",
+  },
+  {
+    name: "Koushik Sathish",
+    role: "Co-Founder & CPO",
+    paragraphs: [
+      "Koushik Sathish leads product and engineering at SV Lots. He is responsible for the platform that carries a property from its first land check through to plot sales, and for the team that builds it.",
+      "His work is turning the way experienced surveyors and property professionals check land into software that developers, landowners and lenders can rely on.",
+    ],
+    credentials: ["Product and engineering", "SV Lots platform and Sales CRM"],
+    portrait: "chief-product-officer",
   },
   {
     name: "Ram Murthy",
@@ -67,7 +80,7 @@ export const leadership: Leader[] = [
       "Trained in project management",
       "Construction, land development and infrastructure",
     ],
-    hasPortrait: false,
+    portrait: null,
   },
 ];
 
@@ -82,7 +95,7 @@ export const mission = {
     "To enhance property value by ensuring every investment improves our clients' lives beyond financial returns. We are dedicated to:",
   commitments: [
     "Providing meticulously documented, strategically located and environmentally sustainable properties.",
-    "Offering comprehensive support and expert guidance throughout the buying process.",
+    "Building software that guides every property from its first document to its handover and beyond.",
     "Upholding the highest standards of quality in all our projects, ensuring client satisfaction and trust.",
     "Promoting innovative, future-proof real estate solutions that meet the evolving needs of our customers.",
   ],

@@ -27,7 +27,7 @@ export function OrganisationJsonLd() {
     <JsonLd
       data={{
         "@context": "https://schema.org",
-        "@type": "RealEstateAgent",
+        "@type": "ProfessionalService",
         "@id": ORGANISATION_ID,
         name: site.legalName,
         alternateName: site.name,
@@ -50,10 +50,7 @@ export function OrganisationJsonLd() {
           postalCode: site.address.postalCode,
           addressCountry: site.address.country,
         },
-        areaServed: [
-          { "@type": "AdministrativeArea", name: "Tumkur district, Karnataka" },
-          { "@type": "City", name: "Bengaluru" },
-        ],
+        areaServed: { "@type": "Country", name: "India" },
         hasMap: site.mapsUrl,
         openingHoursSpecification: {
           "@type": "OpeningHoursSpecification",
@@ -80,19 +77,37 @@ export function WebSiteJsonLd() {
   );
 }
 
-/** The SVLots Sales CRM product page. Free while in early access, hence the zero offer. */
-export function SoftwareApplicationJsonLd({ description }: { description: string }) {
+/**
+ * The SVLots Sales CRM product page. `offers` is the price range of the CRM's listed
+ * plans (monthly, in rupees, before GST); it is left out when the price list
+ * could not be fetched, rather than advertising a price we don't know.
+ */
+export function SoftwareApplicationJsonLd({
+  description,
+  offers,
+  name = site.crm.name,
+  path = "/crm",
+}: {
+  description: string;
+  /** Product name; the Sales CRM unless given. */
+  name?: string;
+  /** The product's page on this site. */
+  path?: string;
+  offers?: { lowPrice: number; highPrice: number; offerCount: number } | null;
+}) {
   return (
     <JsonLd
       data={{
         "@context": "https://schema.org",
         "@type": "SoftwareApplication",
-        name: site.crm.name,
-        url: `${site.url}/crm`,
+        name,
+        url: `${site.url}${path}`,
         description,
         applicationCategory: "BusinessApplication",
         operatingSystem: "Web",
-        offers: { "@type": "Offer", price: "0", priceCurrency: "INR" },
+        ...(offers && {
+          offers: { "@type": "AggregateOffer", priceCurrency: "INR", ...offers },
+        }),
         publisher: { "@id": ORGANISATION_ID },
       }}
     />

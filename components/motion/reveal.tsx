@@ -23,6 +23,8 @@ export type RevealProps = {
   /** Replay the animation every time it re-enters the viewport. */
   repeat?: boolean;
   blur?: boolean;
+  /** Start scale. Below 1 the element zooms in as it arrives; 1 is no zoom. */
+  zoom?: number;
 } & Omit<HTMLMotionProps<"div">, "initial" | "whileInView" | "viewport">;
 
 /**
@@ -41,6 +43,7 @@ export function Reveal({
   amount = 0.25,
   repeat = false,
   blur = true,
+  zoom = 1,
   children,
   ...rest
 }: RevealProps) {
@@ -57,11 +60,17 @@ export function Reveal({
   return (
     <Component
       data-motion="reveal"
-      initial={{ opacity: 0, ...offset, filter: blur ? "blur(6px)" : undefined }}
+      initial={{
+        opacity: 0,
+        ...offset,
+        scale: zoom,
+        filter: blur ? "blur(6px)" : undefined,
+      }}
       whileInView={{
         opacity: 1,
         x: 0,
         y: 0,
+        scale: 1,
         filter: blur ? "blur(0px)" : undefined,
       }}
       viewport={{ once: !repeat, amount }}

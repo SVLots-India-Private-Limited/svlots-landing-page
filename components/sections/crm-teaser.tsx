@@ -35,7 +35,7 @@ export function CrmTeaser() {
               />
             </ButtonLink>
             <ButtonLink href={crmSignupUrl} external size="lg" variant="onDark">
-              Start free
+              Start free trial
             </ButtonLink>
           </Reveal>
         </div>

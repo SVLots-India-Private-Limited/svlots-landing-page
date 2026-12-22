@@ -40,6 +40,19 @@
   --color-forest-100: #dcf5e2;
   --color-forest-50: #f0faf2;
 
+  /* ── Cut (muted clay: land that is taken away, and anything still open) ── */
+  /* Added with the 2026-11 home page. cut-600 is 5.4:1 on white, cut-700 is
+     7.4:1; cut-500 and lighter are for lines and fills on the dark ground. */
+  --color-cut-700: #8f3b2c;
+  --color-cut-600: #b04a36;
+  --color-cut-500: #cf6048;
+  --color-cut-400: #e07a61;
+  --color-cut-300: #eda492;
+
+  /* ── Water (streams, tanks and their buffers on the drawings) ─────────── */
+  --color-water-500: #4c8fb8;
+  --color-water-400: #7fb6d9;
+
   /* ── Surfaces ─────────────────────────────────────────────────────────── */
   --color-surface: #ffffff;
   --color-surface-alt: #f8faf9;
@@ -155,6 +168,68 @@
   @media (width >= 80rem) {
     padding-inline: 2.5rem;
   }
+}
+
+/* The ruling alone, for laying over a photograph. */
+@utility sheet-lines {
+  background-image:
+    linear-gradient(to right, color-mix(in oklab, white 7%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in oklab, white 7%, transparent) 1px, transparent 1px),
+    linear-gradient(to right, color-mix(in oklab, white 3%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in oklab, white 3%, transparent) 1px, transparent 1px);
+  background-size:
+    8rem 8rem,
+    8rem 8rem,
+    1.6rem 1.6rem,
+    1.6rem 1.6rem;
+}
+
+/* The dark ground of the drawings: ink, ruled with a fine and a major grid. */
+@utility sheet-grid {
+  background-color: var(--color-ink-950);
+  background-image:
+    linear-gradient(to right, color-mix(in oklab, white 7%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in oklab, white 7%, transparent) 1px, transparent 1px),
+    linear-gradient(to right, color-mix(in oklab, white 3%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in oklab, white 3%, transparent) 1px, transparent 1px);
+  background-size:
+    8rem 8rem,
+    8rem 8rem,
+    1.6rem 1.6rem,
+    1.6rem 1.6rem;
+}
+
+/* The same ruling on the warm paper surface. */
+@utility paper-grid {
+  background-color: var(--color-surface-warm);
+  background-image:
+    linear-gradient(to right, color-mix(in oklab, var(--color-ink-800) 7%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in oklab, var(--color-ink-800) 7%, transparent) 1px, transparent 1px),
+    linear-gradient(to right, color-mix(in oklab, var(--color-ink-800) 3%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in oklab, var(--color-ink-800) 3%, transparent) 1px, transparent 1px);
+  background-size:
+    8rem 8rem,
+    8rem 8rem,
+    1.6rem 1.6rem,
+    1.6rem 1.6rem;
+}
+
+/* Field-label voice: small tracked capitals, as on the site's eyebrows. Sets
+   no size, so it can letter an SVG drawing as well as a table header. */
+@utility type-label {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  line-height: 1.2;
+}
+
+/* Measurement voice: lengths, areas and counts, with figures that line up. */
+@utility type-measure {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
 }
 
 /* Gold hairline divider used under section eyebrows. */
