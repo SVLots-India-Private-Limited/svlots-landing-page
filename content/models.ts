@@ -48,7 +48,7 @@ export const propertyModels: PropertyModel[] = [
     flyerName: "Layout Flyer",
     tagline: "Approved layouts and configurations",
     description:
-      "Streamlines the marketing of a layout. Complete one comprehensive form covering the property layout and the system compiles it, with your media, into a professional-quality flyer optimised for clarity and impact.",
+      "Makes marketing a layout easier. Fill in one form about the layout and the system builds a clear, professional flyer from it, with your media.",
     captures: ["Dimensions", "Location", "Amenities", "Pricing"],
     href: site.external.layoutModel,
     status: "live",
@@ -97,7 +97,7 @@ export const flyerSteps = [
   },
   {
     title: "Upload your media",
-    body: "Add high-quality photographs and video. Visuals are what actually sell a property, so the tool makes including them effortless.",
+    body: "Add good photographs and video. Visuals sell a property, so the tool makes adding them quick.",
   },
   {
     title: "Generate automatically",

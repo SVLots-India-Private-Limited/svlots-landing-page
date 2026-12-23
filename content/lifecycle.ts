@@ -175,10 +175,10 @@ export const flow = {
 
 export const page = {
   eyebrow: "Your property, end to end",
-  title: "Five modules. One record. Your whole property.",
-  accentWords: [2, 3],
+  title: "Five modules on one record for your whole property.",
+  accentWords: [3, 4],
   intro:
-    "Whether you hold land, develop a layout, sell plots or own a home, SVLots software carries your property through its whole life: its papers, the facts on the ground, its construction, its sale and its care. Everything sits on one record, so you never enter anything twice and never lose a paper.",
+    "SVLots software carries a property through its whole life, from its papers and the facts on the ground to construction, sale and care. Everything sits on one record, so nothing is entered twice and no paper gets lost.",
   primary: { label: "Book a demo", href: "/contact" },
   secondary: { label: "See the five modules", href: "#modules" },
   rule: {

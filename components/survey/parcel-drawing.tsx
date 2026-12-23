@@ -111,7 +111,7 @@ export function ParcelDrawing({
             x2="0"
             y2="9"
             strokeWidth="2.4"
-            className="stroke-cut-400"
+            className="stroke-cut-400 max-sm:[stroke-width:1.5px]"
           />
         </pattern>
         <pattern
@@ -127,7 +127,7 @@ export function ParcelDrawing({
             x2="0"
             y2="11"
             strokeWidth="3.4"
-            className="stroke-gold-400"
+            className="stroke-gold-400 max-sm:[stroke-width:2px] max-sm:opacity-80"
           />
         </pattern>
         <clipPath id={id("clip-measured")}>

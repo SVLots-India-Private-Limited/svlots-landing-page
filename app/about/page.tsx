@@ -85,7 +85,7 @@ export default function AboutPage() {
           <SectionHeading
             eyebrow="Leadership"
             title="The people behind SV Lots"
-            intro="Sixty years of combined engineering experience directing how these properties are assessed, documented and developed."
+            intro="Civil engineering, software and business experience, working together to put every property on one record."
           />
 
           <div className="mt-16 flex flex-wrap justify-center gap-8 lg:gap-10">
