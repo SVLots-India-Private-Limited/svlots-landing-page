@@ -9,7 +9,7 @@ import { formattedAddress, site, telHref, whatsappHref } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Contact Us",
-  description: `Talk to ${site.legalName} about land, layouts, survey or valuation. Call ${site.phone.display} or send an enquiry. Our office is in Tumkur, Karnataka.`,
+  description: `Book a demo of SVLots software for your property, or ask us a question. Call ${site.phone.display} or send an enquiry. Our office is in Tumkur, Karnataka.`,
   alternates: { canonical: "/contact" },
 };
 
@@ -95,7 +95,7 @@ export default function ContactPage() {
                   </p>
                   <p className="mt-2 flex items-center gap-3 text-ink-700">
                     <Clock aria-hidden="true" className="size-4 text-gold-600" />
-                    Monday to Saturday, 9:30am – 6:30pm
+                    Monday to Saturday, 9:30am to 6:30pm
                   </p>
                 </li>
               </ul>

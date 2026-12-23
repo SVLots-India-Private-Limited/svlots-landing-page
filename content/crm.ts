@@ -93,7 +93,7 @@ export const journey = {
       id: "pipeline",
       step: "Pipeline",
       title: "A pipeline that matches how you sell",
-      body: "New enquiry to booked, laid out as a board your team actually uses. Stage rules can insist on a site visit before negotiation, and every move records who made it and why.",
+      body: "New enquiry to booked, laid out as a board your team uses. Stage rules can insist on a site visit before negotiation, and every move records who made it and why.",
       points: [
         "Multiple pipelines, one default",
         "Owners, teams and follow-ups on every card",
@@ -107,7 +107,7 @@ export const journey = {
       body: "Schedule the visit against a project, choose who hosts it, and record how it went. If a visit is missed, an automation raises the follow-up for you.",
       points: [
         "Today's visits on every salesperson's home screen",
-        "Outcomes recorded, not remembered",
+        "Every outcome is recorded",
         "No-shows turned into callbacks",
       ],
     },

@@ -7,7 +7,7 @@
 export const site = {
   name: "SV Lots",
   legalName: "SV Lots India Pvt Ltd",
-  tagline: "From property records to property outcomes",
+  tagline: "Elevating Value of Property",
   description:
     "Software for a property's whole life: SVLots Record360, SVLots Platform, SVLots Build and SVLots Sales carry its documents, survey and plan, development, sale and upkeep on one record.",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://svlots.com",

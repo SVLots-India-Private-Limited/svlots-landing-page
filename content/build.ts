@@ -83,7 +83,7 @@ export type BuildCapability = {
 
 export const capabilities = {
   eyebrow: "What it runs",
-  title: "The whole site, not just the progress photo",
+  title: "Everything on site, in one place",
   items: [
     {
       key: "report",

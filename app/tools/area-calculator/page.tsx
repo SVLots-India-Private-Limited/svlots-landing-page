@@ -69,15 +69,17 @@ export default function AreaCalculatorPage() {
         <Container className="flex flex-col items-start justify-between gap-8 md:flex-row md:items-center">
           <div>
             <h2 className="text-3xl text-white text-balance-tight">
-              Need it measured properly?
+              Need the area measured on the ground?
             </h2>
             <p className="mt-3 max-w-xl text-ink-300">
-              Our surveyors produce georeferenced reports that a bank or a buyer will
-              accept, which a tape measure and a calculator cannot.
+              Field teams survey the land with Total Station or DGPS, and the
+              georeferenced data goes onto your property record in SVLots Platform. A bank
+              or a buyer will accept that; a tape measure and a calculator will not give
+              it.
             </p>
           </div>
-          <ButtonLink href="/contact?service=precision-land-surveying" size="lg">
-            Request a survey
+          <ButtonLink href="/contact?service=field-teams" size="lg">
+            Get survey data on your record
           </ButtonLink>
         </Container>
       </Section>

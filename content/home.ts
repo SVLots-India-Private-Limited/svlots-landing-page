@@ -192,7 +192,7 @@ export const record = {
 
 export const statement = {
   title: "Twelve documents. Sixty-six ways to disagree. One answer.",
-  body: "The hard part of land is not any single paper. It is that every paper has to agree with every other, and with the ground. SVLots does that work in the background, on every property, every time.",
+  body: "Land is hard because every paper has to agree with every other paper, and with the ground. SVLots checks that in the background, on every property, every time.",
 };
 
 export type Audience = {
@@ -211,7 +211,7 @@ export const audiences = {
       key: "developers",
       name: "Developers",
       moment: "Before the advance",
-      body: "An owner wants a decision in days. Know how much of the land you can actually use, what the papers disagree on and what is missing from the file.",
+      body: "An owner wants a decision in days. Know how much of the land you can use, what the papers disagree on and what is missing from the file.",
       gets: [
         "Usable area before you negotiate",
         "Every conflict with its evidence",
@@ -286,7 +286,7 @@ export const platform = {
     {
       key: "map",
       name: "Map intelligence",
-      body: "Lays the boundary over roads, water, zones and planned alignments to work out what can actually be used.",
+      body: "Lays the boundary over roads, water, zones and planned alignments to work out what can be used.",
     },
     {
       key: "watch",

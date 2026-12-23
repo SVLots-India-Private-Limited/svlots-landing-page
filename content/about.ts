@@ -9,16 +9,16 @@ export const story = {
   eyebrow: "Who we are",
   title: "Property value, measured properly",
   paragraphs: [
-    "SV Lots is a real estate platform dedicated to maximising property value, ensuring each investment benefits buyers beyond financial gain alone. We believe true property value rests on several key factors: proper documentation, strategic location, ease of access, environmental sustainability, and essential amenities.",
-    "Our software helps clients identify properties with high growth potential while ensuring legal security and environmental responsibility. Our goal is to offer properties that are not only resellable but future-proof, providing lasting value.",
+    "SV Lots is a real estate platform built to get the most value out of a property. We look at five things: documentation, location, access, sustainability and amenities.",
+    "Our software helps clients find properties with strong growth potential, a clean legal record and environmental responsibility, so that what they buy can be resold and holds its value.",
   ],
 };
 
 export const strengths = {
   eyebrow: "Why SV Lots",
-  title: "A holistic approach to property development",
+  title: "How we approach property development",
   intro:
-    "We combine technical excellence with market insights, ensuring legal compliance and environmental responsibility. Our focus on smart applications and digital solutions sets us apart, while a track record with government collaborations speaks to our reliability.",
+    "We combine technical skill with market knowledge, and we check every property for legal compliance and environmental responsibility. We build smart applications and digital tools, and we have a track record of working with government.",
   points: [
     "Proper documentation for secure transactions",
     "Strategic locations with high growth potential",
@@ -115,7 +115,7 @@ export const leadership: Leader[] = [
 
 export const vision = {
   title: "Our Vision",
-  body: "To be a leading real estate platform recognised for delivering exceptional value in property investments, fostering sustainable development and enhancing the quality of life for our clients, empowering individuals and families with high-quality residential plots that offer long-term benefits and a promising future.",
+  body: "To be a leading real estate platform, known for real value in property investments, for sustainable development and for improving the quality of life of our clients, with good residential plots that give individuals and families lasting benefits.",
 };
 
 export const mission = {

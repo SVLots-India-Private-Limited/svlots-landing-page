@@ -2,7 +2,7 @@
 
 import { animate, motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import landDusk from "@/assets/images/hero/land-dusk.webp";
 import { Reveal } from "@/components/motion/reveal";
 import { fullRange } from "@/components/motion/scroll-range";
@@ -39,6 +39,28 @@ const FINAL_STAGE = TIMELINE.length;
 /** The drawing opens close on the parcel and pulls back as the context arrives. */
 const CLOSE: Camera = { x: 520, y: 380, zoom: 1.12 };
 
+/**
+ * On a phone the drawing fills the screen, so the parcel gets an even margin
+ * on both sides instead of the desktop framing, which sits it left of centre.
+ */
+const PHONE_CLOSE: Camera = { x: 492, y: 372, zoom: 1 };
+const PHONE_HOME: Camera = { x: 492, y: 372, zoom: 0.9 };
+
+const PHONE_QUERY = "(max-width: 40rem)";
+
+/** False on the server and on first paint, so hydration always matches. */
+function usePhone() {
+  return useSyncExternalStore(
+    (notify) => {
+      const query = window.matchMedia(PHONE_QUERY);
+      query.addEventListener("change", notify);
+      return () => query.removeEventListener("change", notify);
+    },
+    () => window.matchMedia(PHONE_QUERY).matches,
+    () => false,
+  );
+}
+
 function layersAt(stage: number): ParcelLayers {
   return {
     record: stage >= 1,
@@ -66,6 +88,7 @@ export function Hero() {
   const drawing = useRef<HTMLDivElement>(null);
   const reduced = useReducedMotion();
   const [stage, setStage] = useState(0);
+  const phone = usePhone();
 
   useEffect(() => {
     if (reduced) {
@@ -159,9 +182,11 @@ export function Hero() {
           <Instrument>
             <ParcelDrawing
               layers={layersAt(stage)}
-              camera={stage < 2 ? CLOSE : HOME}
+              camera={
+                stage < 2 ? (phone ? PHONE_CLOSE : CLOSE) : phone ? PHONE_HOME : HOME
+              }
               label={hero.drawingLabel}
-              className="h-auto w-full"
+              className="h-auto w-full max-sm:overflow-hidden"
             />
           </Instrument>
           <Readout stage={stage} />
